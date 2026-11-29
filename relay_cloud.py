@@ -275,7 +275,7 @@ def local_online():
         ts = float((obj or {}).get("ts") or 0)
         age = time.time() - ts
         if age < -30:
-            return False, ts
+            return None, ts
         return age <= LOCAL_HB_MAX_AGE, ts
     except Exception:
         return None, 0
@@ -343,7 +343,9 @@ async def main():
     client = TelegramClient(StringSession(SESS), API_ID, API_HASH, proxy=None)
     await client.connect()
     if not await client.is_user_authorized():
-        log("云端会话未授权，退出")
+        log("云端会话未授权，释放锁后退出")
+        put_file(LOCK_PATH, {"run_id": RUN_ID, "beat": time.time(), "released": True},
+                 "cloud lock released [skip ci]")
         return 2
     src = await client.get_entity(SOURCE_GROUP)
     tgt = await resolve_target(client)
@@ -437,8 +439,15 @@ async def main():
             got = await client.get_messages(src, min_id=st["last_msg_id"],
                                             limit=200) if st["last_msg_id"] else []
             if got:
-                raw_state, _ = get_file(STATE_PATH)
-                st.update(union(st, normalize(raw_state)))
+                try:
+                    raw_state, _ = get_file(STATE_PATH)
+                except Exception as e:
+                    log("处理前读取状态失败，本轮仍处理、由 save 兜底并集：{} {}".format(
+                        type(e).__name__, str(e)[:80]))
+                    raw_state = None
+                if raw_state is not None:
+                    st.update(union(st, normalize(raw_state)))
+                wm_before = int(st["last_msg_id"])
                 for m in sorted(got, key=lambda x: x.id):
                     if m.id <= st["last_msg_id"]:
                         continue
@@ -450,20 +459,27 @@ async def main():
                     for addr in parse_addrs(text):
                         addr["chain"] = detect_chain(text, addr["address"])
                         await handle(addr, parse_fields(text), m.id, allow_push=(online is False))
-                save()
+                if not save() and int(st["last_msg_id"]) != wm_before:
+                    st["last_msg_id"] = wm_before
+                    log("状态落盘失败，水位回退至 {}，下轮重新处理".format(wm_before))
 
             # 补推（仅本机离线时）
             if online is False and st["pending"]:
                 for key, rec in list(st["pending"].items()):
+                    occ = int(rec.get("occurrence") or 0)
+                    if occ and int(st["pushed"].get(key, 0)) >= occ:
+                        st["pending"].pop(key, None)
+                        dirty = True
+                        log("云端跳过补推（第 {} 次已推过）：{}".format(
+                            occ, rec.get("address")))
+                        continue
                     addr = {"address": rec["address"], "kind": rec.get("kind", "evm"),
                             "chain": rec.get("chain")}
                     try:
                         await client.send_message(tgt,
-                                                  render(addr, rec.get("fields") or {},
-                                                         int(rec.get("occurrence") or 1)),
+                                                  render(addr, rec.get("fields") or {}, occ),
                                                   parse_mode="html", link_preview=False)
-                        st["pushed"][key] = max(int(st["pushed"].get(key, 0)),
-                                                int(rec.get("occurrence") or 1))
+                        st["pushed"][key] = max(int(st["pushed"].get(key, 0)), occ)
                         st["pending"].pop(key, None)
                         dirty = True
                         log("云端补推成功：{}".format(addr["address"]))
