@@ -24,7 +24,9 @@ jobs:
           python-version: "3.11"
 
       - name: install deps
-        run: pip install --quiet telethon
+        run: |
+          pip install --quiet "telethon==1.45.0"
+          python -c "import telethon; print('telethon', telethon.__version__)"
 
       - name: long-running relay
         env:
