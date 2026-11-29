@@ -45,8 +45,9 @@ RUN_MINUTES = int(os.environ.get("RUN_MINUTES") or 330)
 STATE_PATH = "golden_relay_state.json"
 HB_PATH = "golden_relay_heartbeat.json"
 LOCK_PATH = "cloud_lock.json"
-LOCAL_HB_MAX_AGE = 240       # 本机心跳超过该秒数视为离线（容忍偶发写失败）
-STALE_CONFIRM = 2            # 需连续 N 轮判定离线才接管推送，防误判重复推送
+LOCAL_HB_MAX_AGE = 200       # 口径：心跳超过 200s 未更新才可接管
+STALE_CONFIRM = 2            # 需连续 N 轮判定离线才推送，挡单次写失败的误判
+UNKNOWN_TO_OFFLINE = 3       # 心跳文件连续 N 轮读不到，按离线处理（避免永不接管）
 LOCK_MAX_AGE = 260           # 云端互斥锁
 STATE_MAX = 30000
 
@@ -449,9 +450,20 @@ async def main():
     last_lock = 0.0
     last_save = 0.0
     stale_streak = 0
+    unknown_streak = 0
     while True:
         try:
             online, hb_ts = local_online()
+            if online is None:
+                unknown_streak += 1
+                if unknown_streak >= UNKNOWN_TO_OFFLINE:
+                    log("本机心跳连续 {} 轮读取失败，按离线处理".format(unknown_streak))
+                    online = False
+                else:
+                    log("本机心跳读取失败（{}/{}），本轮不推送".format(
+                        unknown_streak, UNKNOWN_TO_OFFLINE))
+            else:
+                unknown_streak = 0
             stale_streak = stale_streak + 1 if online is False else 0
             allow_push = (online is False and stale_streak >= STALE_CONFIRM)
             if online is False and stale_streak == STALE_CONFIRM:
