@@ -295,6 +295,26 @@ def chain_next():
     return False
 
 
+async def resolve_source(client):
+    """源群解析：用户名优先，失败则按会话列表的用户名/标题匹配。"""
+    try:
+        return await client.get_entity(SOURCE_GROUP)
+    except Exception as e:
+        log("按用户名解析源群失败：{} {}".format(type(e).__name__, str(e)[:80]))
+    try:
+        async for d in client.iter_dialogs(limit=500):
+            ent = d.entity
+            if (getattr(ent, "username", "") or "").lower() == SOURCE_GROUP.lower():
+                log("源群按用户名命中（会话列表）：{}".format(getattr(ent, "title", "?")))
+                return ent
+            if "橙子社区" in (getattr(ent, "title", "") or ""):
+                log("源群按标题命中：{}".format(getattr(ent, "title", "?")))
+                return ent
+    except Exception as e:
+        log("源群会话列表扫描失败：{} {}".format(type(e).__name__, str(e)[:80]))
+    raise RuntimeError("源群解析失败：{}".format(SOURCE_GROUP))
+
+
 async def resolve_target(client):
     """目标群解析：链接/用户名 -> 会话列表按 id/标题匹配。"""
     if TARGET_SPEC:
@@ -347,7 +367,7 @@ async def main():
         put_file(LOCK_PATH, {"run_id": RUN_ID, "beat": time.time(), "released": True},
                  "cloud lock released [skip ci]")
         return 2
-    src = await client.get_entity(SOURCE_GROUP)
+    src = await resolve_source(client)
     tgt = await resolve_target(client)
     log("云端长驻启动 | 源群 {} | 目标群 {}(id={}) | run_id {}".format(
         getattr(src, "title", SOURCE_GROUP), getattr(tgt, "title", "?"),
