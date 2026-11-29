@@ -1,0 +1,475 @@
+# -*- coding: utf-8 -*-
+"""
+橙子社区 Token Info️ 转发 · 云端独立长驻版
+==========================================
+设计要点（针对「云端其实没在跑」的根因）：
+  * 不做「跑一次就退出」的短任务，避免每分钟等待 GitHub cron 调度（cron 会被降频到几小时）。
+  * 单次运行常驻 RUN_MINUTES 分钟，循环 20s 轮询源群；结束前用 PAT 自触发下一轮，
+    形成自链式连续覆盖，cron 仅作看门狗兜底。
+  * 计数口径：出现次数 = base + 去重后的源消息 id 集合；双端写状态前先 GET 并集，
+    幂等、不重复计数。
+  * 本机在线时只记录不推送（本机负责推）；本机离线时由云端接管推送。
+  * 只推第 2 次及以后；云端接管期间按同规则推送（不开 ego，ego 是本机浏览器）。
+"""
+import asyncio
+import base64
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+
+from telethon import TelegramClient, events
+from telethon.sessions import StringSession
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
+GH = os.environ.get("GITHUB_TOKEN", "")
+PAT = os.environ.get("GH_PAT", "")
+API_ID = int(os.environ.get("TG_API_ID") or 0)
+API_HASH = os.environ.get("TG_API_HASH") or ""
+SESS = os.environ.get("TG_STRING_SESSION") or ""
+PROXY = (os.environ.get("TG_PROXY") or "").strip()
+
+SOURCE_GROUP = os.environ.get("SOURCE_GROUP", "chengzi_golden")
+TARGET_CHAT = int(os.environ.get("TARGET_CHAT") or 5194908956)
+TARGET_SENDER_ID = int(os.environ.get("TARGET_SENDER_ID") or 7535451942)
+WORKFLOW_FILE = os.environ.get("WORKFLOW_FILE", "relay.yml")
+
+LOOP_SEC = int(os.environ.get("LOOP_SEC") or 20)
+RUN_MINUTES = int(os.environ.get("RUN_MINUTES") or 330)
+STATE_PATH = "golden_relay_state.json"
+HB_PATH = "golden_relay_heartbeat.json"
+LOCK_PATH = "cloud_lock.json"
+LOCAL_HB_MAX_AGE = 200       # 本机心跳超过该秒数视为离线
+LOCK_MAX_AGE = 260           # 云端互斥锁
+STATE_MAX = 30000
+
+EVM_RE = re.compile(r"\b0x[a-fA-F0-9]{40}\b")
+BASE58_RE = re.compile(r"\b[1-9A-HJ-NP-Za-km-z]{32,44}\b")
+RUN_ID = os.environ.get("GITHUB_RUN_ID") or str(int(time.time()))
+
+
+def log(msg):
+    print("[{}] {}".format(time.strftime("%Y-%m-%d %H:%M:%S"), msg), flush=True)
+
+
+def opener():
+    if PROXY:
+        return urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": PROXY, "https": PROXY}))
+    return urllib.request.build_opener()
+
+
+def api(method, path, body=None):
+    req = urllib.request.Request(
+        "https://api.github.com" + path,
+        data=json.dumps(body).encode() if body is not None else None,
+        method=method)
+    req.add_header("Authorization", "token " + (GH or PAT))
+    req.add_header("Accept", "application/vnd.github+json")
+    req.add_header("User-Agent", "golden-token-cloud")
+    if body is not None:
+        req.add_header("Content-Type", "application/json")
+    try:
+        with opener().open(req, timeout=25) as r:
+            return r.status, r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "replace")
+    except Exception as e:
+        return 0, "{}: {}".format(type(e).__name__, e)
+
+
+def get_file(path):
+    code, txt = api("GET", "/repos/{}/contents/{}".format(REPO, path))
+    if code == 404:
+        return None, None
+    if code != 200:
+        raise RuntimeError("GET {} -> {} {}".format(path, code, txt[:120]))
+    j = json.loads(txt)
+    return json.loads(base64.b64decode(j["content"]).decode("utf-8")), j["sha"]
+
+
+def put_file(path, obj, msg, sha=None, attempts=4):
+    for i in range(1, attempts + 1):
+        if sha is None:
+            try:
+                _, sha = get_file(path)
+            except Exception:
+                sha = None
+        payload = json.dumps(obj, ensure_ascii=False, indent=1)
+        body = {"message": msg, "content": base64.b64encode(payload.encode()).decode()}
+        if sha:
+            body["sha"] = sha
+        code, txt = api("PUT", "/repos/{}/contents/{}".format(REPO, path), body)
+        if code in (200, 201):
+            return True
+        log("PUT {} 未成功({}/{}) code={}".format(path, i, attempts, code))
+        sha = None
+        time.sleep(2)
+    return False
+
+
+# ------------------------------------------------------------------ 状态
+def empty_state():
+    return {"base": {}, "ids": {}, "first_seen": {}, "pushed": {},
+            "pending": {}, "last_msg_id": 0, "updated": 0}
+
+
+def normalize(raw):
+    out = empty_state()
+    if not isinstance(raw, dict):
+        return out
+    base = raw.get("base")
+    if not isinstance(base, dict) or not base:
+        base = raw.get("count") or {}
+    for k, v in base.items():
+        try:
+            out["base"][str(k).lower()] = int(v)
+        except (TypeError, ValueError):
+            continue
+    for k, v in (raw.get("ids") or {}).items():
+        if isinstance(v, list):
+            vals = []
+            for x in v:
+                try:
+                    vals.append(int(x))
+                except (TypeError, ValueError):
+                    continue
+            if vals:
+                out["ids"][str(k).lower()] = vals
+    for k, v in (raw.get("first_seen") or {}).items():
+        try:
+            out["first_seen"][str(k).lower()] = int(v)
+        except (TypeError, ValueError):
+            continue
+    for k, v in (raw.get("pushed") or {}).items():
+        try:
+            out["pushed"][str(k).lower()] = int(v)
+        except (TypeError, ValueError):
+            continue
+    if isinstance(raw.get("pending"), dict):
+        out["pending"] = raw["pending"]
+    try:
+        out["last_msg_id"] = int(raw.get("last_msg_id") or 0)
+    except (TypeError, ValueError):
+        pass
+    try:
+        out["updated"] = int(raw.get("updated") or 0)
+    except (TypeError, ValueError):
+        pass
+    for k in out["base"]:
+        out["pushed"].setdefault(k, out["base"][k])
+    return out
+
+
+def union(a, b):
+    out = empty_state()
+    for k in set(a["base"]) | set(b["base"]) | set(a["ids"]) | set(b["ids"]):
+        base = max(a["base"].get(k, 0), b["base"].get(k, 0))
+        ids = sorted(set(a["ids"].get(k, [])) | set(b["ids"].get(k, [])))
+        if base:
+            out["base"][k] = base
+        if ids:
+            out["ids"][k] = ids
+    for k in set(a["first_seen"]) | set(b["first_seen"]):
+        vals = [x for x in (a["first_seen"].get(k), b["first_seen"].get(k)) if x]
+        if vals:
+            out["first_seen"][k] = min(vals)
+    for k in set(a["pushed"]) | set(b["pushed"]):
+        p = max(a["pushed"].get(k, 0), b["pushed"].get(k, 0))
+        if p:
+            out["pushed"][k] = p
+    out["pending"] = dict(b["pending"])
+    out["pending"].update(a["pending"])
+    out["last_msg_id"] = max(a["last_msg_id"], b["last_msg_id"])
+    out["updated"] = int(time.time())
+    if len(out["base"]) > STATE_MAX:
+        keep = sorted(out["base"], key=lambda k: out["first_seen"].get(k, 0))[-STATE_MAX:]
+        for f in ("base", "ids", "first_seen", "pushed"):
+            out[f] = {k: v for k, v in out[f].items() if k in keep}
+    return out
+
+
+def count_of(st, key):
+    return int(st["base"].get(key, 0)) + len(st["ids"].get(key, []))
+
+
+# ------------------------------------------------------------------ 文本
+def detect_chain(text, address):
+    up = (text or "").upper()
+    if "ROBINHOOD" in up or "(RH)" in up or " RH " in up:
+        return "robinhood"
+    if "ELYSIUM" in up or "ELYS" in up:
+        return "elysium"
+    if "BSC" in up:
+        return "bsc"
+    if "SOL" in up:
+        return "sol"
+    return "bsc" if address.startswith("0x") else "sol"
+
+
+def parse_addrs(text):
+    out, seen = [], set()
+    for m in EVM_RE.finditer(text or ""):
+        a = m.group(0)
+        if a.lower() not in seen:
+            seen.add(a.lower())
+            out.append({"address": a, "kind": "evm"})
+    for m in BASE58_RE.finditer(text or ""):
+        a = m.group(0)
+        if a.lower() not in seen:
+            seen.add(a.lower())
+            out.append({"address": a, "kind": "sol"})
+    return out
+
+
+def parse_fields(text):
+    def grab(p):
+        m = re.search(p, text or "")
+        return m.group(1).strip() if m else ""
+    name = grab(r"代币名称:\s*(.+?)(?:\n|$)")
+    return {"name": re.sub(r"\s*[（(].*?[)）]\s*$", "", name),
+            "symbol": grab(r"代币符号:\s*(.+?)(?:\n|$)"),
+            "mcap": grab(r"当前市值:\s*(.+?)(?:\n|$)"),
+            "holders": grab(r"持币地址:\s*(\d+)"),
+            "created": grab(r"创建时间:\s*(.+?)(?:\n|$)")}
+
+
+def render(addr, fields, occurrence):
+    label = "BSC" if addr["kind"] == "evm" else "SOL"
+    name = html.escape(fields.get("name") or fields.get("symbol") or "未知代币")
+    sym = html.escape(fields.get("symbol") or "")
+    lines = ["🍊 <b>橙子社区 · Token Info️</b>", "",
+             "代币：<b>{}</b>".format(name) + ("（{}）".format(sym) if sym and sym != name else ""),
+             "链：{}".format(label),
+             "合约：<code>{}</code>".format(html.escape(addr["address"])), ""]
+    if fields.get("mcap"):
+        lines.append("市值 " + html.escape(fields["mcap"]))
+    lines += ["🔁 本合约第 <b>{}</b> 次出现".format(occurrence)]
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ 云锁
+def lock_alive():
+    """(是否有其他实例在跑, run_id, 是否已释放)"""
+    try:
+        obj, _ = get_file(LOCK_PATH)
+        if not isinstance(obj, dict):
+            return False, None, False
+        beat = float(obj.get("beat") or 0)
+        rid = str(obj.get("run_id") or "")
+        released = bool(obj.get("released"))
+        return ((time.time() - beat) < LOCK_MAX_AGE) and not released, rid, released
+    except Exception:
+        return False, None, False
+
+
+def local_online():
+    try:
+        obj, _ = get_file(HB_PATH)
+        ts = float((obj or {}).get("ts") or 0)
+        age = time.time() - ts
+        if age < -30:
+            return False, ts
+        return age <= LOCAL_HB_MAX_AGE, ts
+    except Exception:
+        return None, 0
+
+
+def chain_next():
+    if not PAT:
+        log("缺少 GH_PAT，无法自链续跑（将依赖 cron 兜底）")
+        return False
+    code, txt = api("POST",
+                    "/repos/{}/actions/workflows/{}/dispatches".format(REPO, WORKFLOW_FILE),
+                    {"ref": "main"})
+    if code in (201, 204):
+        log("已触发下一轮云端运行")
+        return True
+    log("触发下一轮失败 code={} {}".format(code, txt[:200]))
+    return False
+
+
+# ------------------------------------------------------------------ 主流程
+async def main():
+    if not (API_ID and API_HASH and SESS and REPO):
+        log("缺少必要环境变量，退出")
+        return 2
+
+    alive, rid, _ = lock_alive()
+    if alive and rid and rid != RUN_ID:
+        log("已有云端实例在跑（run_id={}），本轮立即退出".format(rid))
+        return 0
+
+    put_file(LOCK_PATH, {"run_id": RUN_ID, "beat": time.time(), "released": False},
+             "cloud lock [skip ci]")
+    await asyncio.sleep(8)
+    try:
+        obj, _ = get_file(LOCK_PATH)
+        if isinstance(obj, dict) and str(obj.get("run_id") or "") not in ("", RUN_ID):
+            log("抢锁失败（另一实例 {} 已占位），本轮退出".format(obj.get("run_id")))
+            return 0
+    except Exception:
+        pass
+
+    client = TelegramClient(StringSession(SESS), API_ID, API_HASH, proxy=None)
+    await client.connect()
+    if not await client.is_user_authorized():
+        log("云端会话未授权，退出")
+        return 2
+    src = await client.get_entity(SOURCE_GROUP)
+    await client.get_entity(TARGET_CHAT)
+    log("云端长驻启动 | 源群 {} | 目标群 {} | run_id {}".format(
+        getattr(src, "title", SOURCE_GROUP), TARGET_CHAT, RUN_ID))
+
+    st = empty_state()
+    dirty = False
+    try:
+        raw, _ = get_file(STATE_PATH)
+        st = normalize(raw)
+    except Exception as e:
+        log("读取云端状态失败：{} {}".format(type(e).__name__, str(e)[:100]))
+
+    def save(force=False):
+        nonlocal dirty
+        if not (dirty or force):
+            return True
+        def merge(remote):
+            return union(st, normalize(remote))
+        for i in range(1, 5):
+            try:
+                raw, sha = get_file(STATE_PATH)
+            except Exception:
+                raw, sha = None, None
+            obj = merge(raw or {})
+            if put_file(STATE_PATH, obj, "cloud state [skip ci]", sha=sha):
+                st.clear()
+                st.update(obj)
+                dirty = False
+                return True
+            time.sleep(2)
+        log("状态写入连续失败，稍后重试")
+        return False
+
+    # 首轮无水位：只立水位，不回补历史（避免一次性刷屏）
+    if not st["last_msg_id"]:
+        latest = await client.get_messages(src, limit=1)
+        if latest:
+            st["last_msg_id"] = latest[0].id
+            dirty = True
+            save()
+            log("首轮建立水位 last_msg_id={}".format(st["last_msg_id"]))
+
+    async def handle(addr, fields, msg_id, allow_push):
+        key = addr["address"].lower()
+        ids = st["ids"].setdefault(key, [])
+        if msg_id in ids:
+            return
+        ids.append(msg_id)
+        st["ids"][key] = ids
+        st["first_seen"].setdefault(key, int(time.time()))
+        occurrence = count_of(st, key)
+        already = int(st["pushed"].get(key, 0))
+        if occurrence < 2 or occurrence <= already:
+            log("记录 {}（第 {} 次，已推 {}）".format(addr["address"], occurrence, already))
+            return
+        if not allow_push:
+            log("记录 {}（第 {} 次，本机在线不推）".format(addr["address"], occurrence))
+            return
+        text = render(addr, fields, occurrence)
+        for attempt in range(1, 4):
+            try:
+                await client.send_message(TARGET_CHAT, text, parse_mode="html",
+                                          link_preview=False)
+                st["pushed"][key] = occurrence
+                st["pending"].pop(key, None)
+                log("云端推送成功 第 {} 次：{}".format(occurrence, addr["address"]))
+                return
+            except Exception as e:
+                log("云端推送失败({}/3)：{} {}".format(attempt, type(e).__name__, str(e)[:90]))
+                await asyncio.sleep(3)
+        st["pending"][key] = {"address": addr["address"], "kind": addr["kind"],
+                              "chain": addr.get("chain"), "fields": fields,
+                              "occurrence": occurrence, "msg_id": msg_id,
+                              "ts": int(time.time()), "attempts": 1}
+
+    started = time.time()
+    last_lock = 0.0
+    last_save = 0.0
+    while True:
+        try:
+            online, hb_ts = local_online()
+            if time.time() - last_lock > 120:
+                put_file(LOCK_PATH,
+                         {"run_id": RUN_ID, "beat": time.time(), "released": False},
+                         "cloud lock [skip ci]")
+                last_lock = time.time()
+
+            got = await client.get_messages(src, min_id=st["last_msg_id"],
+                                            limit=200) if st["last_msg_id"] else []
+            if got:
+                raw_state, _ = get_file(STATE_PATH)
+                st.update(union(st, normalize(raw_state)))
+                for m in sorted(got, key=lambda x: x.id):
+                    if m.id <= st["last_msg_id"]:
+                        continue
+                    st["last_msg_id"] = m.id
+                    dirty = True
+                    if m.sender_id != TARGET_SENDER_ID:
+                        continue
+                    text = m.message or ""
+                    for addr in parse_addrs(text):
+                        addr["chain"] = detect_chain(text, addr["address"])
+                        await handle(addr, parse_fields(text), m.id, allow_push=(online is False))
+                save()
+
+            # 补推（仅本机离线时）
+            if online is False and st["pending"]:
+                for key, rec in list(st["pending"].items()):
+                    addr = {"address": rec["address"], "kind": rec.get("kind", "evm"),
+                            "chain": rec.get("chain")}
+                    try:
+                        await client.send_message(TARGET_CHAT,
+                                                  render(addr, rec.get("fields") or {},
+                                                         int(rec.get("occurrence") or 1)),
+                                                  parse_mode="html", link_preview=False)
+                        st["pushed"][key] = max(int(st["pushed"].get(key, 0)),
+                                                int(rec.get("occurrence") or 1))
+                        st["pending"].pop(key, None)
+                        dirty = True
+                        log("云端补推成功：{}".format(addr["address"]))
+                    except Exception as e:
+                        log("云端补推失败：{} {}".format(type(e).__name__, str(e)[:80]))
+                        rec["attempts"] = int(rec.get("attempts", 0)) + 1
+                        dirty = True
+            if dirty and time.time() - last_save > 30:
+                save()
+                last_save = time.time()
+
+            if time.time() - started > RUN_MINUTES * 60:
+                log("本轮到达长驻时限，先释放互斥锁再触发下一轮")
+                save(force=True)
+                put_file(LOCK_PATH,
+                         {"run_id": RUN_ID, "beat": time.time(), "released": True},
+                         "cloud lock released [skip ci]")
+                await asyncio.sleep(3)
+                chain_next()
+                break
+        except Exception as e:
+            log("循环异常：{} {}".format(type(e).__name__, str(e)[:120]))
+        await asyncio.sleep(LOOP_SEC)
+
+    try:
+        await client.disconnect()
+    except Exception:
+        pass
+    put_file(LOCK_PATH, {"run_id": RUN_ID, "beat": time.time(), "released": True},
+             "cloud lock released [skip ci]")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(asyncio.run(main()))
