@@ -34,7 +34,9 @@ SESS = os.environ.get("TG_STRING_SESSION") or ""
 PROXY = (os.environ.get("TG_PROXY") or "").strip()
 
 SOURCE_GROUP = os.environ.get("SOURCE_GROUP", "chengzi_golden")
-TARGET_CHAT = int(os.environ.get("TARGET_CHAT") or 5194908956)
+TARGET_SPEC = os.environ.get("TG_TARGET_CHAT", "")            # 可填链接/用户名
+TARGET_ID = int(os.environ.get("TARGET_CHAT") or 5194908956)   # 会话 id（基本群为正数）
+TARGET_TITLE = os.environ.get("TARGET_TITLE", "BSC推送群")
 TARGET_SENDER_ID = int(os.environ.get("TARGET_SENDER_ID") or 7535451942)
 WORKFLOW_FILE = os.environ.get("WORKFLOW_FILE", "relay.yml")
 
@@ -293,6 +295,29 @@ def chain_next():
     return False
 
 
+async def resolve_target(client):
+    """目标群解析：链接/用户名 -> 会话列表按 id/标题匹配。"""
+    if TARGET_SPEC:
+        try:
+            e = await client.get_entity(TARGET_SPEC)
+            log("目标群解析成功（指定）：{}".format(getattr(e, "title", TARGET_SPEC)))
+            return e
+        except Exception as e:
+            log("按指定值解析目标群失败：{} {}".format(type(e).__name__, str(e)[:80]))
+    try:
+        async for d in client.iter_dialogs(limit=500):
+            ent = d.entity
+            if getattr(ent, "id", None) == TARGET_ID:
+                log("目标群按会话 id 命中：{}".format(getattr(ent, "title", "?")))
+                return ent
+            if TARGET_TITLE and (getattr(ent, "title", "") or "").strip() == TARGET_TITLE:
+                log("目标群按标题命中：{}".format(TARGET_TITLE))
+                return ent
+    except Exception as e:
+        log("会话列表扫描失败：{} {}".format(type(e).__name__, str(e)[:80]))
+    raise RuntimeError("目标群解析失败（id={} title={}）".format(TARGET_ID, TARGET_TITLE))
+
+
 # ------------------------------------------------------------------ 主流程
 async def main():
     if not (API_ID and API_HASH and SESS and REPO):
@@ -321,9 +346,10 @@ async def main():
         log("云端会话未授权，退出")
         return 2
     src = await client.get_entity(SOURCE_GROUP)
-    await client.get_entity(TARGET_CHAT)
-    log("云端长驻启动 | 源群 {} | 目标群 {} | run_id {}".format(
-        getattr(src, "title", SOURCE_GROUP), TARGET_CHAT, RUN_ID))
+    tgt = await resolve_target(client)
+    log("云端长驻启动 | 源群 {} | 目标群 {}(id={}) | run_id {}".format(
+        getattr(src, "title", SOURCE_GROUP), getattr(tgt, "title", "?"),
+        getattr(tgt, "id", "?"), RUN_ID))
 
     st = empty_state()
     dirty = False
@@ -382,7 +408,7 @@ async def main():
         text = render(addr, fields, occurrence)
         for attempt in range(1, 4):
             try:
-                await client.send_message(TARGET_CHAT, text, parse_mode="html",
+                await client.send_message(tgt, text, parse_mode="html",
                                           link_preview=False)
                 st["pushed"][key] = occurrence
                 st["pending"].pop(key, None)
@@ -432,7 +458,7 @@ async def main():
                     addr = {"address": rec["address"], "kind": rec.get("kind", "evm"),
                             "chain": rec.get("chain")}
                     try:
-                        await client.send_message(TARGET_CHAT,
+                        await client.send_message(tgt,
                                                   render(addr, rec.get("fields") or {},
                                                          int(rec.get("occurrence") or 1)),
                                                   parse_mode="html", link_preview=False)
