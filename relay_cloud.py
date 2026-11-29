@@ -45,7 +45,8 @@ RUN_MINUTES = int(os.environ.get("RUN_MINUTES") or 330)
 STATE_PATH = "golden_relay_state.json"
 HB_PATH = "golden_relay_heartbeat.json"
 LOCK_PATH = "cloud_lock.json"
-LOCAL_HB_MAX_AGE = 200       # 本机心跳超过该秒数视为离线
+LOCAL_HB_MAX_AGE = 240       # 本机心跳超过该秒数视为离线（容忍偶发写失败）
+STALE_CONFIRM = 2            # 需连续 N 轮判定离线才接管推送，防误判重复推送
 LOCK_MAX_AGE = 260           # 云端互斥锁
 STATE_MAX = 30000
 
@@ -447,9 +448,15 @@ async def main():
     started = time.time()
     last_lock = 0.0
     last_save = 0.0
+    stale_streak = 0
     while True:
         try:
             online, hb_ts = local_online()
+            stale_streak = stale_streak + 1 if online is False else 0
+            allow_push = (online is False and stale_streak >= STALE_CONFIRM)
+            if online is False and stale_streak == STALE_CONFIRM:
+                log("本机心跳已过期 {}s，连续 {} 轮确认离线，开始接管推送".format(
+                    int(time.time() - hb_ts), stale_streak))
             if time.time() - last_lock > 120:
                 put_file(LOCK_PATH,
                          {"run_id": RUN_ID, "beat": time.time(), "released": False},
@@ -478,13 +485,13 @@ async def main():
                     text = m.message or ""
                     for addr in parse_addrs(text):
                         addr["chain"] = detect_chain(text, addr["address"])
-                        await handle(addr, parse_fields(text), m.id, allow_push=(online is False))
+                        await handle(addr, parse_fields(text), m.id, allow_push=allow_push)
                 if not save() and int(st["last_msg_id"]) != wm_before:
                     st["last_msg_id"] = wm_before
                     log("状态落盘失败，水位回退至 {}，下轮重新处理".format(wm_before))
 
-            # 补推（仅本机离线时）
-            if online is False and st["pending"]:
+            # 补推（仅本机确认离线时）
+            if allow_push and st["pending"]:
                 for key, rec in list(st["pending"].items()):
                     occ = int(rec.get("occurrence") or 0)
                     if occ and int(st["pushed"].get(key, 0)) >= occ:
