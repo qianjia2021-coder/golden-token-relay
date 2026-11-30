@@ -435,7 +435,8 @@
    2375296
   ],
   "0x2620188a44f035240e08e1eaadbf961399bd7777": [
-   2378975
+   2378975,
+   2378979
   ],
   "6xghv8kvqjg5kekr8zydwmphrjhwsarjzkjnthj97uyq": [
    2373724
@@ -1648,6 +1649,6 @@
   "0xeaa9eeb2f743b210472252428c59737577197777": 19
  },
  "pending": {},
- "last_msg_id": 2378977,
- "updated": 1796041870
+ "last_msg_id": 2378983,
+ "updated": 1796041892
 }
