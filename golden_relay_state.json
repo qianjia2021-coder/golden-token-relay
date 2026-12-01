@@ -818,6 +818,9 @@
    2376460,
    2376505
   ],
+  "0x5e6248dca3da9406233b55aa6e197afeddb67777": [
+   2381971
+  ],
   "0x71652b1cd4654310cfb5c1f83f78f7edf7000000": [
    2381492
   ],
@@ -1441,6 +1444,7 @@
   "93kwmem85zhuf7tnwmcdhubmciuxwgbez5n3ztwypump": 1796005505,
   "0xfff4e8acad04dd034c93298eb0b408361e917777": 1796012414,
   "0x9fab6c051eefec2249c136faaf73e931ffec7777": 1795697802,
+  "0x5e6248dca3da9406233b55aa6e197afeddb67777": 1796096683,
   "0x71652b1cd4654310cfb5c1f83f78f7edf7000000": 1796089591,
   "h7zkwjp4axt1pztykgkauk24jxjtwjqwvk4kbgydpump": 1796029221,
   "0x22d97edc6cc0465b7fdb079c2936cfea59747777": 1795757486,
@@ -1962,6 +1966,6 @@
   "hkrq6qcadi5yuonpzda1q7yvf3r7ldemaw1akksxpump": 1
  },
  "pending": {},
- "last_msg_id": 2381969,
- "updated": 1796096640
+ "last_msg_id": 2381971,
+ "updated": 1796096683
 }
