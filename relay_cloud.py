@@ -36,6 +36,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from telethon import TelegramClient, events
@@ -258,7 +259,64 @@ def parse_fields(text):
             "created": grab(r"创建时间:\s*(.+?)(?:\n|$)")}
 
 
-def render(addr, fields, occurrence):
+# ------------------------------------------------------- KOL 统计（GMGN 开放接口）
+GMGN_API_KEY = (os.environ.get("GMGN_API_KEY") or "").strip()
+GMGN_INFO_URL = "https://openapi.gmgn.ai/v1/token/info"
+GMGN_TRADERS_URL = "https://openapi.gmgn.ai/v1/market/token_top_traders"
+GMGN_TIMEOUT = 8
+GMGN_KOL_CHAINS = ("sol", "bsc", "base", "eth", "arbitrum", "robinhood", "hyperevm", "arc", "stable")
+_kol_cache = {}
+
+
+def _gmgn_get(url, params):
+    if not GMGN_API_KEY:
+        return None
+    import uuid
+    q = dict(params)
+    q["timestamp"] = int(time.time())
+    q["client_id"] = str(uuid.uuid4())
+    req = urllib.request.Request(url + "?" + urllib.parse.urlencode(q), method="GET")
+    req.add_header("X-APIKEY", GMGN_API_KEY)
+    req.add_header("accept", "application/json")
+    req.add_header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                               "(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36")
+    with urllib.request.urlopen(req, timeout=GMGN_TIMEOUT) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def kol_stats(chain, address):
+    """返回 (KOL 人数, KOL 笔数)；缺数据的项为 None，无 key 或全失败返回 (None, None)。"""
+    chain_l = (chain or "").lower()
+    if not address or chain_l not in GMGN_KOL_CHAINS or not GMGN_API_KEY:
+        return None, None
+    ck = chain_l + ":" + address.lower()
+    if ck in _kol_cache:
+        return _kol_cache[ck]
+    holders = trades = None
+    try:
+        data = (_gmgn_get(GMGN_INFO_URL, {"chain": chain_l, "address": address}) or {}).get("data") or {}
+        wt = data.get("wallet_tags_stat") or {}
+        if wt.get("renowned_wallets") is not None:
+            holders = int(wt["renowned_wallets"])
+    except Exception as e:
+        log("KOL 人数查询失败：{} {}".format(type(e).__name__, str(e)[:60]))
+    try:
+        payload = _gmgn_get(GMGN_TRADERS_URL, {"chain": chain_l, "address": address,
+                                               "tag": "renowned", "limit": 100,
+                                               "order_by": "amount_percentage",
+                                               "direction": "desc"}) or {}
+        data = payload.get("data")
+        rows = (data.get("list") if isinstance(data, dict) else data) or []
+        trades = len(rows)
+    except Exception as e:
+        log("KOL 笔数查询失败：{} {}".format(type(e).__name__, str(e)[:60]))
+    if holders is None and trades is None:
+        return None, None
+    _kol_cache[ck] = (holders, trades)
+    return holders, trades
+
+
+def render(addr, fields, occurrence, kol=None):
     label = "BSC" if addr["kind"] == "evm" else "SOL"
     name = html.escape(fields.get("name") or fields.get("symbol") or "未知代币")
     sym = html.escape(fields.get("symbol") or "")
@@ -268,6 +326,10 @@ def render(addr, fields, occurrence):
              "合约：<code>{}</code>".format(html.escape(addr["address"])), ""]
     if fields.get("mcap"):
         lines.append("市值 " + html.escape(fields["mcap"]))
+    if kol and (kol[0] is not None or kol[1] is not None):
+        people = "—" if kol[0] is None else str(kol[0])
+        trades = "—" if kol[1] is None else str(kol[1])
+        lines.append("KOL：{} 人 · {} 笔".format(people, trades))
     lines += ["🔁 本合约第 <b>{}</b> 次出现".format(occurrence)]
     return "\n".join(lines)
 
@@ -445,7 +507,8 @@ async def main():
         if not allow_push:
             log("记录 {}（第 {} 次，本机在线不推）".format(addr["address"], occurrence))
             return
-        text = render(addr, fields, occurrence)
+        kol = await asyncio.to_thread(kol_stats, addr.get("chain"), addr["address"])
+        text = render(addr, fields, occurrence, kol=kol)
         for attempt in range(1, 4):
             try:
                 await client.send_message(tgt, text, parse_mode="html",
@@ -531,8 +594,9 @@ async def main():
                     addr = {"address": rec["address"], "kind": rec.get("kind", "evm"),
                             "chain": rec.get("chain")}
                     try:
+                        kol = await asyncio.to_thread(kol_stats, rec.get("chain"), rec["address"])
                         await client.send_message(tgt,
-                                                  render(addr, rec.get("fields") or {}, occ),
+                                                  render(addr, rec.get("fields") or {}, occ, kol=kol),
                                                   parse_mode="html", link_preview=False)
                         st["pushed"][key] = max(int(st["pushed"].get(key, 0)), occ)
                         st["pending"].pop(key, None)
