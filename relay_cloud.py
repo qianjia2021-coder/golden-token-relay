@@ -70,6 +70,13 @@ STATE_MAX = 30000
 
 EVM_RE = re.compile(r"\b0x[a-fA-F0-9]{40}\b")
 BASE58_RE = re.compile(r"\b[1-9A-HJ-NP-Za-km-z]{32,44}\b")
+
+# 源消息括号内的链标记 → 内部链名（与 golden_relay.py 保持一致）
+CHAIN_TAGS = (("BSC", "bsc"), ("BNB", "bsc"), ("SOL", "sol"), ("TRON", "tron"),
+              ("TRX", "tron"), ("BASE", "base"), ("ETH", "eth"),
+              ("ROBINHOOD", "robinhood"), ("RH", "robinhood"), ("ELYS", "elysium"))
+CHAIN_LABEL = {"bsc": "BSC", "sol": "SOL", "tron": "TRON", "base": "BASE",
+               "eth": "ETH", "robinhood": "ROBINHOOD", "elysium": "ELYSIUM"}
 RUN_ID = os.environ.get("GITHUB_RUN_ID") or str(int(time.time()))
 
 
@@ -220,6 +227,12 @@ def count_of(st, key):
 
 # ------------------------------------------------------------------ 文本
 def detect_chain(text, address):
+    m = re.search(r"[（(]([^）)\n]{1,10})[）)]", text or "")
+    if m:
+        tag = m.group(1).upper()
+        for kw, ch in CHAIN_TAGS:
+            if kw in tag:
+                return ch
     up = (text or "").upper()
     if "ROBINHOOD" in up or "(RH)" in up or " RH " in up:
         return "robinhood"
@@ -229,6 +242,9 @@ def detect_chain(text, address):
         return "bsc"
     if "SOL" in up:
         return "sol"
+    # Tron 地址：34 位 base58、以 T 开头；GMGN 不覆盖，只用于正确标注链
+    if len(address or "") == 34 and address.startswith("T"):
+        return "tron"
     return "bsc" if address.startswith("0x") else "sol"
 
 
@@ -317,7 +333,8 @@ def kol_stats(chain, address):
 
 
 def render(addr, fields, occurrence, kol=None):
-    label = "BSC" if addr["kind"] == "evm" else "SOL"
+    label = CHAIN_LABEL.get((addr.get("chain") or "").lower(),
+                            "BSC" if addr["kind"] == "evm" else "SOL")
     name = html.escape(fields.get("name") or fields.get("symbol") or "未知代币")
     sym = html.escape(fields.get("symbol") or "")
     lines = ["🍊 <b>橙子社区 · Token Info️</b>", "",
