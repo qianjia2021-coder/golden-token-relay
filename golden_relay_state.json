@@ -4678,7 +4678,8 @@
    2392808
   ],
   "0x2d5846f25a79bdd7e46062f5c3c511640c877777": [
-   2421594
+   2421594,
+   2422276
   ],
   "0x74acbcce8f628f83db166340acaf279337e57777": [
    2407657,
@@ -6633,6 +6634,7 @@
   "fce74bhsrixnssbszabsdjoogsgmbxf3zyr8ctsjpump": 2,
   "bjl6ugrcegfc5jvtx7eprvqdcbertqntyvdafwyhetch": 2,
   "0x6caee2bebefaa73f20005381742e31693a4eec1b": 5,
+  "0x2d5846f25a79bdd7e46062f5c3c511640c877777": 2,
   "0x74acbcce8f628f83db166340acaf279337e57777": 5,
   "0x833c3b5f5b7c9c886c1804e91bad90fc78af7777": 4,
   "0x0eb0bd2c033d4498bd08fdb9c0bdc3b811de7777": 12,
@@ -6646,7 +6648,24 @@
   "0xfd6a486ab124fa0a851d1fe2ec95a57ae6e37777": 11,
   "hm6ob55fqvgt5wnq5kkkqle6sweimnteyqvdkdnvpump": 2
  },
- "pending": {},
- "last_msg_id": 2422274,
- "updated": 1796823590
+ "pending": {
+  "0x2d5846f25a79bdd7e46062f5c3c511640c877777": {
+   "address": "0x2d5846f25a79bdd7e46062f5c3c511640c877777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "为黄邵玲发声",
+    "symbol": "黄邵玲",
+    "mcap": "4.6K USD (0.5万)",
+    "holders": "598",
+    "created": "9小时1分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2422276,
+   "ts": 1796823706,
+   "attempts": 1
+  }
+ },
+ "last_msg_id": 2422276,
+ "updated": 1796823706
 }
