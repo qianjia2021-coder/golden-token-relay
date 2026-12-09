@@ -35,6 +35,7 @@ jobs:
           TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
           GH_PAT: ${{ secrets.GH_PAT }}
           GMGN_API_KEY: ${{ secrets.GMGN_API_KEY }}
+          DBOTX_API_KEY: ${{ secrets.DBOTX_API_KEY }}
           RUN_MINUTES: "330"
           LOOP_SEC: "20"
         run: python relay_cloud.py
