@@ -2989,7 +2989,8 @@
   ],
   "0x020205a095ba7230ceb99ea97f553faf2f8a7777": [
    2421481,
-   2421575
+   2421575,
+   2421598
   ],
   "0x3091b258023f4cfedeb52b90eb2b107d79437777": [
    2377869,
@@ -6553,6 +6554,6 @@
   "hm6ob55fqvgt5wnq5kkkqle6sweimnteyqvdkdnvpump": 2
  },
  "pending": {},
- "last_msg_id": 2421596,
- "updated": 1796813927
+ "last_msg_id": 2421598,
+ "updated": 1796813994
 }
