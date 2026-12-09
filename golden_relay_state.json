@@ -1883,7 +1883,8 @@
    2421161
   ],
   "0xa3f0fa1a4192bb545952311442b2eee404fa7777": [
-   2422288
+   2422288,
+   2422300
   ],
   "0x41ccd0f872000689e0fda96f25cfbd8158a27777": [
    2376515
@@ -6208,6 +6209,7 @@
   "0xbae2ae02ac773555e9a13a522128a5fb54eb7777": 2,
   "6mxfcoz515w37yfmwxgjmpfqfik5tr9wkihw3on9pump": 2,
   "9wyjdc2nrfitskbbofdes6ytuo5nd7ahrbb12rojpump": 2,
+  "0xa3f0fa1a4192bb545952311442b2eee404fa7777": 2,
   "fer4pk9mck5qspa4inyzdostbqjucrzhhvzz3fqrpump": 2,
   "0xb7c59f1fc793626124b0749d1afc839b401d7777": 3,
   "0x670d4daf7248cb9fa53f9d6d76d78e80c7727777": 6,
@@ -6682,8 +6684,24 @@
    "msg_id": 2422276,
    "ts": 1796823706,
    "attempts": 1
+  },
+  "0xa3f0fa1a4192bb545952311442b2eee404fa7777": {
+   "address": "0xa3f0fa1a4192bb545952311442b2eee404fa7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "暴躁小猫",
+    "symbol": "暴躁小猫",
+    "mcap": "7.9K USD (0.8万)",
+    "holders": "83",
+    "created": "15分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2422300,
+   "ts": 1796824993,
+   "attempts": 1
   }
  },
- "last_msg_id": 2422298,
- "updated": 1796824959
+ "last_msg_id": 2422300,
+ "updated": 1796824993
 }
