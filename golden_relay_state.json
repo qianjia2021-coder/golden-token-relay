@@ -292,7 +292,8 @@
    2403892
   ],
   "0xd86e4841a3f8c7baef2ffd69743b90aa18c97777": [
-   2422282
+   2422282,
+   2422414
   ],
   "0xea77aeb05a90b5fa65b9bd60e95556ef4bc37777": [
    2405775
@@ -6016,6 +6017,7 @@
   "0x48e14ce20a7cc95f94ec4e05951313691be67777": 5,
   "0xe978cf88d7af531e9617fd6218af93d97f704d01": 2,
   "7junfe8ei5gi1yzi5bwghnrshcdapnr4hptgvra32ktz": 4,
+  "0xd86e4841a3f8c7baef2ffd69743b90aa18c97777": 2,
   "0x7805cb1c733355bab6f370e96e50625c19977777": 10,
   "0x21d0a1e3419d3da0b3d7674ab341c6ae4d267777": 12,
   "0xa5409edee88fb7c37ff2a546abd1bd2e2db07777": 2,
@@ -6740,8 +6742,24 @@
    "msg_id": 2422351,
    "ts": 1796826383,
    "attempts": 1
+  },
+  "0xd86e4841a3f8c7baef2ffd69743b90aa18c97777": {
+   "address": "0xd86e4841a3f8c7baef2ffd69743b90aa18c97777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "Quantum Cat",
+    "symbol": "QC",
+    "mcap": "169.6K USD (17.0万)",
+    "holders": "887",
+    "created": "54分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2422414,
+   "ts": 1796827007,
+   "attempts": 1
   }
  },
- "last_msg_id": 2422410,
- "updated": 1796826974
+ "last_msg_id": 2422415,
+ "updated": 1796827008
 }
