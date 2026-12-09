@@ -3558,7 +3558,8 @@
    2388974
   ],
   "0x37e129bb7a77d1652aa0dcd3485f9734e2c47777": [
-   2423242
+   2423242,
+   2423248
   ],
   "0x3194e80ab4429407c3cd57e3d3ff2b477bf07777": [
    2373817
@@ -6549,6 +6550,7 @@
   "0x819b00ec51917a86cf791f3157c500a0416e7777": 2,
   "0xdd1ee6cdfa3ffd1dbe60fc2f0c396058531f7777": 7,
   "0x547a2a9c5af6e4372ead794e80eaf3f42dbbaaac": 2,
+  "0x37e129bb7a77d1652aa0dcd3485f9734e2c47777": 2,
   "0x7b2e6d5e4cbe8660bb180c2ee43a916f73087777": 11,
   "0x3194e80ab4429407c3cd57e3d3ff2b477bf07777": 4,
   "0x30fab7ade256605e5cb1335bd9ae46be624c7777": 2,
@@ -6858,8 +6860,24 @@
    "msg_id": 2422877,
    "ts": 1796835149,
    "attempts": 1
+  },
+  "0x37e129bb7a77d1652aa0dcd3485f9734e2c47777": {
+   "address": "0x37e129bb7a77d1652aa0dcd3485f9734e2c47777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "HOLD Act",
+    "symbol": "HOLD",
+    "mcap": "5.9K USD (0.6万)",
+    "holders": "104",
+    "created": "16分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2423248,
+   "ts": 1796853029,
+   "attempts": 1
   }
  },
- "last_msg_id": 2423246,
- "updated": 1796852997
+ "last_msg_id": 2423248,
+ "updated": 1796853030
 }
