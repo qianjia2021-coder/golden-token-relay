@@ -4283,7 +4283,8 @@
    2406851
   ],
   "0x6ca0dcd4434982748bd810dc8e939c6559a37777": [
-   2422295
+   2422295,
+   2422549
   ],
   "0x6d3c02dbb3cded1416aed760c0cc003900b67777": [
    2378162
@@ -6629,6 +6630,7 @@
   "0x07a8cd9b4e4fd01c203842dfcd3a1b2a104c7777": 4,
   "0xfdac707a8044a653020019c2bee5d120517c7777": 1,
   "0xf7df3e52641fced4d26ce4caeef6994ed23dd44b": 3,
+  "0x6ca0dcd4434982748bd810dc8e939c6559a37777": 2,
   "0x2ee49bd275aaf435224945c4706c98d8cc927777": 5,
   "0x523611ed006ef9b16f3315e36ea427fceb36ffff": 1,
   "0xc47a9abbb14c235d92a58b5d0fa5ee0aedac7777": 1,
@@ -6763,8 +6765,24 @@
    "msg_id": 2422414,
    "ts": 1796827007,
    "attempts": 1
+  },
+  "0x6ca0dcd4434982748bd810dc8e939c6559a37777": {
+   "address": "0x6ca0dcd4434982748bd810dc8e939c6559a37777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "FlapDonate",
+    "symbol": "FlapDonate",
+    "mcap": "27.3K USD (2.7万)",
+    "holders": "256",
+    "created": ""
+   },
+   "occurrence": 2,
+   "msg_id": 2422549,
+   "ts": 1796830506,
+   "attempts": 1
   }
  },
- "last_msg_id": 2422547,
- "updated": 1796830452
+ "last_msg_id": 2422549,
+ "updated": 1796830506
 }
