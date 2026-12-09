@@ -2178,7 +2178,8 @@
   ],
   "0xe1c9d709a5033e5d60e3c068cee5d07b150a7777": [
    2421640,
-   2421707
+   2421707,
+   2422305
   ],
   "0x55e6ccb673972bd731441f46b53c14021d297777": [
    2376509
@@ -6258,7 +6259,7 @@
   "hdrpr3nqknct98dwqqddfkrhdc1nfsgcjvbfxrnppump": 2,
   "0x3030a6d0b748c02e5543cad9200d715c7bfb7777": 1,
   "0x77c4ce9d8e37911c0f6914edf645391417db7777": 6,
-  "0xe1c9d709a5033e5d60e3c068cee5d07b150a7777": 2,
+  "0xe1c9d709a5033e5d60e3c068cee5d07b150a7777": 3,
   "0xe0061e9ea138ca699670f49801fdec1947c47777": 1,
   "0xa019424cb88da63e3c6e88f8a4d29b71331d7777": 6,
   "anxujcrwevw9xcwmqnrwgpzcdesgxznq6hluxgg3pump": 1,
@@ -6702,6 +6703,6 @@
    "attempts": 1
   }
  },
- "last_msg_id": 2422303,
- "updated": 1796825200
+ "last_msg_id": 2422307,
+ "updated": 1796825226
 }
