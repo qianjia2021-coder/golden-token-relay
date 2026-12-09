@@ -3473,7 +3473,8 @@
    2385445
   ],
   "0xe68fc3512d1406b18907b39e65c93a97fd25ffff": [
-   2420590
+   2420590,
+   2422877
   ],
   "0x929345ffdd4313e335280298ffbee2e116bd7777": [
    2398392,
@@ -6517,6 +6518,7 @@
   "0xbc36b463a1960a3e55d7a51e6d94c12af60e7777": 1,
   "0xfab8a3d609ea8443a801f0cf4741d05932e57777": 2,
   "0x1426e550c9bb7e4c66dcaf7964337f350f4d7777": 1,
+  "0xe68fc3512d1406b18907b39e65c93a97fd25ffff": 2,
   "0x929345ffdd4313e335280298ffbee2e116bd7777": 4,
   "gxjswdomqkdebhon9alxz8chuusvkg3x8v3najjdpump": 1,
   "0x00baf96aedde495dc6fa4d00d9e7c43a45dd7777": 6,
@@ -6800,8 +6802,24 @@
    "msg_id": 2422549,
    "ts": 1796830506,
    "attempts": 1
+  },
+  "0xe68fc3512d1406b18907b39e65c93a97fd25ffff": {
+   "address": "0xe68fc3512d1406b18907b39e65c93a97fd25ffff",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "We Are All Jacky",
+    "symbol": "JACKY",
+    "mcap": "15.5K USD (1.6万)",
+    "holders": "73",
+    "created": "13小时37分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2422877,
+   "ts": 1796835149,
+   "attempts": 1
   }
  },
- "last_msg_id": 2422875,
- "updated": 1796835117
+ "last_msg_id": 2422877,
+ "updated": 1796835150
 }
