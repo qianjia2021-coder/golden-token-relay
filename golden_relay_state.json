@@ -4685,7 +4685,8 @@
    2419298,
    2420705,
    2421817,
-   2422364
+   2422364,
+   2422388
   ],
   "fce74bhsrixnssbszabsdjoogsgmbxf3zyr8ctsjpump": [
    2419034,
@@ -6671,7 +6672,7 @@
   "0x5db5a838e7f19968939929bb58c9794cb63b7777": 5,
   "0x71d95042ba503ce7294ccbe1de06e88c2cf77777": 2,
   "aupon7cveyerk3e7ydut9qmgu5hegkqsxzo9nizdpump": 1,
-  "0x435d3b5ae24181a5a0423c7c22ccdb0e66967777": 69,
+  "0x435d3b5ae24181a5a0423c7c22ccdb0e66967777": 70,
   "0xb4f9d1b2cad3646d15797de462e5d773194d7777": 2,
   "fce74bhsrixnssbszabsdjoogsgmbxf3zyr8ctsjpump": 2,
   "bjl6ugrcegfc5jvtx7eprvqdcbertqntyvdafwyhetch": 2,
@@ -6740,6 +6741,6 @@
    "attempts": 1
   }
  },
- "last_msg_id": 2422386,
- "updated": 1796826676
+ "last_msg_id": 2422389,
+ "updated": 1796826700
 }
