@@ -352,32 +352,43 @@ def _gmgn_get(url, params, weight=1.0):
         raise
 
 
-def kol_stats(chain, address):
-    """返回 (KOL 人数, KOL 笔数)；缺数据的项为 None。"""
+def _kol_lookup(chain, address):
+    """返回 (KOL 人数, KOL 笔数, 上线小时, 24h 成交额 USD)；缺数据的项为 None。"""
     chain_l = (chain or "").lower()
     if not address or chain_l not in GMGN_KOL_CHAINS or not GMGN_API_KEY:
-        return None, None
+        return None, None, None, None
     ck = chain_l + ":" + address.lower()
     hit = _kol_cache.get(ck)
-    if hit:
-        ts, h, t = hit
-        ttl = KOL_TTL_OK if (h is not None or t is not None) else KOL_TTL_FAIL
+    if hit and len(hit) >= 5:
+        ts, h, t, age, vol = hit
+        ttl = KOL_TTL_OK if (h is not None or t is not None or age is not None) else KOL_TTL_FAIL
         if time.time() - ts < ttl:
-            return h, t
+            return h, t, age, vol
     if time.time() < _kol_ctl["blocked_until"]:
-        return (hit[1], hit[2]) if hit else (None, None)
-    holders = trades = None
+        return (hit[1], hit[2], hit[3], hit[4]) if hit and len(hit) >= 5 \
+            else (None, None, None, None)
+    holders = trades = age = vol = None
     got_info = False
     try:
         payload = _gmgn_get(GMGN_INFO_URL, {"chain": chain_l, "address": address},
                             weight=KOL_WEIGHT_INFO)
         if payload is None:
-            return (hit[1], hit[2]) if hit else (None, None)
+            return (hit[1], hit[2], hit[3], hit[4]) if hit and len(hit) >= 5 \
+                else (None, None, None, None)
         got_info = True
         data = payload.get("data") or {}
         wt = data.get("wallet_tags_stat") or {}
         if wt.get("renowned_wallets") is not None:
             holders = int(wt["renowned_wallets"])
+        ts_open = data.get("creation_timestamp") or data.get("open_timestamp")
+        if ts_open:
+            age = max(0.0, (time.time() - float(ts_open)) / 3600.0)
+        pr = data.get("price") or {}
+        if pr.get("volume_24h") is not None:
+            try:
+                vol = float(pr["volume_24h"])
+            except (TypeError, ValueError):
+                vol = None
     except Exception as e:
         log("KOL 人数查询失败：{} {}".format(type(e).__name__, str(e)[:60]))
     if got_info and holders is not None:
@@ -392,10 +403,49 @@ def kol_stats(chain, address):
             trades = len(rows)
         except Exception as e:
             log("KOL 笔数查询失败：{} {}".format(type(e).__name__, str(e)[:60]))
-    _kol_cache[ck] = (time.time(), holders, trades)
+    _kol_cache[ck] = (time.time(), holders, trades, age, vol)
     if len(_kol_cache) > 4000:
         _kol_cache.clear()
-    return holders, trades
+    return holders, trades, age, vol
+
+
+def kol_stats(chain, address):
+    h, t, _, _ = _kol_lookup(chain, address)
+    return h, t
+
+
+def fmt_usd(x):
+    if x is None:
+        return ""
+    if x >= 1e9:
+        return "${:.1f}B".format(x / 1e9)
+    if x >= 1e6:
+        return "${:.1f}M".format(x / 1e6)
+    if x >= 1e3:
+        return "${:.1f}K".format(x / 1e3)
+    return "${:.0f}".format(x)
+
+
+def fmt_age(hours):
+    if hours is None:
+        return ""
+    if hours < 1:
+        return "{:.0f}m".format(hours * 60)
+    if hours < 24:
+        return "{:.0f}h".format(hours)
+    return "{:.0f}d".format(hours / 24)
+
+
+def mcap_usd(text):
+    m = re.search(r"([\d.]+)\s*([KMB])?", text or "", re.I)
+    if not m:
+        return (text or "").strip()
+    try:
+        n = float(m.group(1))
+    except ValueError:
+        return (text or "").strip()
+    mult = {"": 1.0, "K": 1e3, "M": 1e6, "B": 1e9}.get((m.group(2) or "").upper(), 1.0)
+    return fmt_usd(n * mult)
 
 
 # ---------------------------------------------------------------- dbotx 模拟买入
@@ -462,7 +512,7 @@ def dbotx_buy_once(address, chain="bsc"):
     return ok, info
 
 
-def render(addr, fields, occurrence, kol=None):
+def render(addr, fields, occurrence, kol=None, meta=None):
     label = CHAIN_LABEL.get((addr.get("chain") or "").lower(),
                             "BSC" if addr["kind"] == "evm" else "SOL")
     name = html.escape(fields.get("name") or fields.get("symbol") or "未知代币")
@@ -470,9 +520,29 @@ def render(addr, fields, occurrence, kol=None):
     lines = ["🍊 <b>橙子社区 · Token Info️</b>", "",
              "代币：<b>{}</b>".format(name) + ("（{}）".format(sym) if sym and sym != name else ""),
              "链：{}".format(label),
-             "合约：<code>{}</code>".format(html.escape(addr["address"])), ""]
-    if fields.get("mcap"):
-        lines.append("市值 " + html.escape(fields["mcap"]))
+             "合约：<code>{}</code>".format(html.escape(addr["address"]))]
+    if occurrence == 2 and meta:
+        row = []
+        age_txt = fmt_age(meta[0])
+        vol_txt = fmt_usd(meta[1])
+        if age_txt:
+            row.append("上线 " + age_txt)
+        if fields.get("mcap"):
+            row.append("市值 " + mcap_usd(fields["mcap"]))
+        if vol_txt:
+            row.append("24h 成交额 " + vol_txt)
+        if row:
+            lines += ["", " | ".join(row)]
+        if fields.get("holders"):
+            lines.append("持有者：" + fields["holders"])
+    else:
+        detail = []
+        if fields.get("mcap"):
+            detail.append("市值 " + html.escape(fields["mcap"]))
+        if fields.get("holders"):
+            detail.append("持币 " + fields["holders"])
+        if detail:
+            lines += ["", " | ".join(detail)]
     if kol and (kol[0] is not None or kol[1] is not None):
         people = "—" if kol[0] is None else str(kol[0])
         trades = "—" if kol[1] is None else str(kol[1])
@@ -654,8 +724,10 @@ async def main():
         if not allow_push:
             log("记录 {}（第 {} 次，本机在线不推）".format(addr["address"], occurrence))
             return
-        kol = await asyncio.to_thread(kol_stats, addr.get("chain"), addr["address"])
-        text = render(addr, fields, occurrence, kol=kol)
+        chain_v = addr.get("chain") or detect_chain("", addr["address"])
+        kol4 = await asyncio.to_thread(_kol_lookup, chain_v, addr["address"])
+        text = render(addr, fields, occurrence, kol=kol4[:2],
+                      meta=(kol4[2], kol4[3]) if occurrence == 2 else None)
         for attempt in range(1, 4):
             try:
                 await client.send_message(tgt, text, parse_mode="html",
@@ -750,9 +822,12 @@ async def main():
                     addr = {"address": rec["address"], "kind": rec.get("kind", "evm"),
                             "chain": rec.get("chain")}
                     try:
-                        kol = await asyncio.to_thread(kol_stats, rec.get("chain"), rec["address"])
+                        chain_p = rec.get("chain") or detect_chain("", rec["address"])
+                        kol4 = await asyncio.to_thread(_kol_lookup, chain_p, rec["address"])
                         await client.send_message(tgt,
-                                                  render(addr, rec.get("fields") or {}, occ, kol=kol),
+                                                  render(addr, rec.get("fields") or {}, occ,
+                                                         kol=kol4[:2],
+                                                         meta=(kol4[2], kol4[3]) if occ == 2 else None),
                                                   parse_mode="html", link_preview=False)
                         st["pushed"][key] = max(int(st["pushed"].get(key, 0)), occ)
                         st["pending"].pop(key, None)
