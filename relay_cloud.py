@@ -283,21 +283,44 @@ GMGN_TIMEOUT = 8
 GMGN_KOL_CHAINS = ("sol", "bsc", "base", "eth", "arbitrum", "robinhood", "hyperevm", "arc", "stable")
 KOL_TTL_OK = 900.0
 KOL_TTL_FAIL = 120.0
-KOL_MIN_INTERVAL = 3.0
-KOL_BLOCK_SECS = 240.0
+# GMGN 免费档漏桶：5 权重/秒、容量 5；info 权重 1、top_traders 权重 5。
+# 本地按 4.5 权重/秒记账留余量，额度不足先等补桶，避免 429。
+KOL_RATE = 4.5
+KOL_CAP = 5.0
+KOL_WEIGHT_INFO = 1.0
+KOL_WEIGHT_TRADERS = 5.0
+KOL_DEFAULT_COOLDOWN = 60.0
+KOL_MAX_WAIT = 4.0
 _kol_cache = {}
-_kol_ctl = {"blocked_until": 0.0, "last_call": 0.0, "logged": 0.0}
+_kol_ctl = {"blocked_until": 0.0, "logged": 0.0,
+            "bucket": {"tokens": KOL_CAP, "ts": time.time()}}
 
 
-def _gmgn_get(url, params):
+def _kol_take(weight):
+    b = _kol_ctl["bucket"]
+    now = time.time()
+    tokens = min(KOL_CAP, b["tokens"] + (now - b["ts"]) * KOL_RATE)
+    need = (weight - tokens) / KOL_RATE
+    if need > KOL_MAX_WAIT:
+        return False
+    if need > 0:
+        time.sleep(need + 0.05)
+        b["tokens"] = 0.0
+        b["ts"] = time.time()
+        return True
+    b["tokens"] = tokens - weight
+    b["ts"] = now
+    return True
+
+
+def _gmgn_get(url, params, weight=1.0):
     if not GMGN_API_KEY:
         return None
     if time.time() < _kol_ctl["blocked_until"]:
         return None
-    gap = time.time() - _kol_ctl["last_call"]
-    if gap < KOL_MIN_INTERVAL:
-        time.sleep(KOL_MIN_INTERVAL - gap)
     import uuid
+    if not _kol_take(weight):
+        return None
     q = dict(params)
     q["timestamp"] = int(time.time())
     q["client_id"] = str(uuid.uuid4())
@@ -307,15 +330,24 @@ def _gmgn_get(url, params):
     req.add_header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                                "(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36")
     try:
-        _kol_ctl["last_call"] = time.time()
         with urllib.request.urlopen(req, timeout=GMGN_TIMEOUT) as r:
             return json.loads(r.read().decode("utf-8", "replace"))
     except urllib.error.HTTPError as e:
         if e.code == 429:
-            _kol_ctl["blocked_until"] = time.time() + KOL_BLOCK_SECS
+            try:
+                reset_at = float(e.headers.get("X-RateLimit-Reset") or 0)
+                wait = reset_at - time.time() if reset_at > 0 else 0.0
+            except Exception:
+                wait = 0.0
+            if not (0.0 < wait <= 900.0):
+                wait = KOL_DEFAULT_COOLDOWN
+            _kol_ctl["blocked_until"] = time.time() + max(wait, 5.0)
+            _kol_ctl["bucket"]["tokens"] = 0.0
+            _kol_ctl["bucket"]["ts"] = time.time()
             if time.time() - _kol_ctl["logged"] > 300:
                 _kol_ctl["logged"] = time.time()
-                log("GMGN 限流 429：KOL 查询静默 {}s".format(int(KOL_BLOCK_SECS)))
+                log("GMGN 限流 429：静默 {:.0f}s（按 reset 头）".format(
+                    _kol_ctl["blocked_until"] - time.time()))
             return None
         raise
 
@@ -335,19 +367,26 @@ def kol_stats(chain, address):
     if time.time() < _kol_ctl["blocked_until"]:
         return (hit[1], hit[2]) if hit else (None, None)
     holders = trades = None
+    got_info = False
     try:
-        data = (_gmgn_get(GMGN_INFO_URL, {"chain": chain_l, "address": address}) or {}).get("data") or {}
+        payload = _gmgn_get(GMGN_INFO_URL, {"chain": chain_l, "address": address},
+                            weight=KOL_WEIGHT_INFO)
+        if payload is None:
+            return (hit[1], hit[2]) if hit else (None, None)
+        got_info = True
+        data = payload.get("data") or {}
         wt = data.get("wallet_tags_stat") or {}
         if wt.get("renowned_wallets") is not None:
             holders = int(wt["renowned_wallets"])
     except Exception as e:
         log("KOL 人数查询失败：{} {}".format(type(e).__name__, str(e)[:60]))
-    if holders is not None:
+    if got_info and holders is not None:
         try:
             payload = _gmgn_get(GMGN_TRADERS_URL, {"chain": chain_l, "address": address,
                                                    "tag": "renowned", "limit": 100,
                                                    "order_by": "amount_percentage",
-                                                   "direction": "desc"}) or {}
+                                                   "direction": "desc"},
+                                weight=KOL_WEIGHT_TRADERS) or {}
             data = payload.get("data")
             rows = (data.get("list") if isinstance(data, dict) else data) or []
             trades = len(rows)
