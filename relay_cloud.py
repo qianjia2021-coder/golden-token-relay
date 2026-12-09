@@ -281,12 +281,22 @@ GMGN_INFO_URL = "https://openapi.gmgn.ai/v1/token/info"
 GMGN_TRADERS_URL = "https://openapi.gmgn.ai/v1/market/token_top_traders"
 GMGN_TIMEOUT = 8
 GMGN_KOL_CHAINS = ("sol", "bsc", "base", "eth", "arbitrum", "robinhood", "hyperevm", "arc", "stable")
+KOL_TTL_OK = 900.0
+KOL_TTL_FAIL = 120.0
+KOL_MIN_INTERVAL = 3.0
+KOL_BLOCK_SECS = 240.0
 _kol_cache = {}
+_kol_ctl = {"blocked_until": 0.0, "last_call": 0.0, "logged": 0.0}
 
 
 def _gmgn_get(url, params):
     if not GMGN_API_KEY:
         return None
+    if time.time() < _kol_ctl["blocked_until"]:
+        return None
+    gap = time.time() - _kol_ctl["last_call"]
+    if gap < KOL_MIN_INTERVAL:
+        time.sleep(KOL_MIN_INTERVAL - gap)
     import uuid
     q = dict(params)
     q["timestamp"] = int(time.time())
@@ -296,18 +306,34 @@ def _gmgn_get(url, params):
     req.add_header("accept", "application/json")
     req.add_header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                                "(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36")
-    with urllib.request.urlopen(req, timeout=GMGN_TIMEOUT) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    try:
+        _kol_ctl["last_call"] = time.time()
+        with urllib.request.urlopen(req, timeout=GMGN_TIMEOUT) as r:
+            return json.loads(r.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            _kol_ctl["blocked_until"] = time.time() + KOL_BLOCK_SECS
+            if time.time() - _kol_ctl["logged"] > 300:
+                _kol_ctl["logged"] = time.time()
+                log("GMGN 限流 429：KOL 查询静默 {}s".format(int(KOL_BLOCK_SECS)))
+            return None
+        raise
 
 
 def kol_stats(chain, address):
-    """返回 (KOL 人数, KOL 笔数)；缺数据的项为 None，无 key 或全失败返回 (None, None)。"""
+    """返回 (KOL 人数, KOL 笔数)；缺数据的项为 None。"""
     chain_l = (chain or "").lower()
     if not address or chain_l not in GMGN_KOL_CHAINS or not GMGN_API_KEY:
         return None, None
     ck = chain_l + ":" + address.lower()
-    if ck in _kol_cache:
-        return _kol_cache[ck]
+    hit = _kol_cache.get(ck)
+    if hit:
+        ts, h, t = hit
+        ttl = KOL_TTL_OK if (h is not None or t is not None) else KOL_TTL_FAIL
+        if time.time() - ts < ttl:
+            return h, t
+    if time.time() < _kol_ctl["blocked_until"]:
+        return (hit[1], hit[2]) if hit else (None, None)
     holders = trades = None
     try:
         data = (_gmgn_get(GMGN_INFO_URL, {"chain": chain_l, "address": address}) or {}).get("data") or {}
@@ -316,19 +342,20 @@ def kol_stats(chain, address):
             holders = int(wt["renowned_wallets"])
     except Exception as e:
         log("KOL 人数查询失败：{} {}".format(type(e).__name__, str(e)[:60]))
-    try:
-        payload = _gmgn_get(GMGN_TRADERS_URL, {"chain": chain_l, "address": address,
-                                               "tag": "renowned", "limit": 100,
-                                               "order_by": "amount_percentage",
-                                               "direction": "desc"}) or {}
-        data = payload.get("data")
-        rows = (data.get("list") if isinstance(data, dict) else data) or []
-        trades = len(rows)
-    except Exception as e:
-        log("KOL 笔数查询失败：{} {}".format(type(e).__name__, str(e)[:60]))
-    if holders is None and trades is None:
-        return None, None
-    _kol_cache[ck] = (holders, trades)
+    if holders is not None:
+        try:
+            payload = _gmgn_get(GMGN_TRADERS_URL, {"chain": chain_l, "address": address,
+                                                   "tag": "renowned", "limit": 100,
+                                                   "order_by": "amount_percentage",
+                                                   "direction": "desc"}) or {}
+            data = payload.get("data")
+            rows = (data.get("list") if isinstance(data, dict) else data) or []
+            trades = len(rows)
+        except Exception as e:
+            log("KOL 笔数查询失败：{} {}".format(type(e).__name__, str(e)[:60]))
+    _kol_cache[ck] = (time.time(), holders, trades)
+    if len(_kol_cache) > 4000:
+        _kol_cache.clear()
     return holders, trades
 
 
