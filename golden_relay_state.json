@@ -2973,7 +2973,8 @@
    2406527
   ],
   "0xfef07bbe255293ecda2a41fd1ef1c088821c7777": [
-   2422349
+   2422349,
+   2422351
   ],
   "0x28ab561fb2d740367d21f625348b3e68ea8e7777": [
    2395159
@@ -6419,6 +6420,7 @@
   "0x57198c6afa17988743f82104e9ed96c81f417777": 13,
   "5imxmtafmt5f1nyqf5jxxzjtjrzvtdwepeeentgtpump": 1,
   "0xfb8b99ff90a33a6d81b0212f0ac80e9339e17777": 4,
+  "0xfef07bbe255293ecda2a41fd1ef1c088821c7777": 2,
   "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d": 2,
   "0x94384b3545fb3845995257fe5e9307073a0d7777": 1,
   "0x6fcd0bb00b3c3b32f6e1908d726a759811c37777": 1,
@@ -6715,8 +6717,24 @@
    "msg_id": 2422300,
    "ts": 1796824993,
    "attempts": 1
+  },
+  "0xfef07bbe255293ecda2a41fd1ef1c088821c7777": {
+   "address": "0xfef07bbe255293ecda2a41fd1ef1c088821c7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "buy and retire",
+    "symbol": "401k",
+    "mcap": "66.8K USD (6.7万)",
+    "holders": "386",
+    "created": "32天23小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2422351,
+   "ts": 1796826383,
+   "attempts": 1
   }
  },
- "last_msg_id": 2422349,
- "updated": 1796826350
+ "last_msg_id": 2422355,
+ "updated": 1796826383
 }
