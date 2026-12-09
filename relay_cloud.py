@@ -398,6 +398,70 @@ def kol_stats(chain, address):
     return holders, trades
 
 
+# ---------------------------------------------------------------- dbotx 模拟买入
+# 触发条件（用户 2026-12-09 指定）：BSC 链、第 2 次出现、KOL >= 1 人
+# 动作：模拟买入 1 BNB；止盈 +50% 全卖、止损 -50% 全卖
+DBOTX_SWAP_URL = "https://api-bot-v1.dbotx.com/simulator/sim_swap_order"
+DBOTX_BOUGHT_PATH = "cloud_dbotx_bought.json"
+DBOTX_BUY_AMOUNT = 1.0
+DBOTX_TP = 0.5
+DBOTX_SL = 0.5
+DBOTX_SLIPPAGE = 0.5
+DBOTX_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
+DBOTX_KEY = (os.environ.get("DBOTX_API_KEY") or "").strip()
+
+
+def dbotx_buy(address, chain="bsc"):
+    if not DBOTX_KEY:
+        return False, "缺少 DBOTX_API_KEY"
+    dc = "solana" if (chain or "").lower() == "sol" else (chain or "bsc").lower()
+    body = json.dumps({
+        "chain": dc, "pair": address, "walletId": "", "type": "buy",
+        "amountOrPercent": DBOTX_BUY_AMOUNT,
+        "stopEarnPercent": DBOTX_TP,
+        "stopLossPercent": DBOTX_SL,
+        "priorityFee": "", "gasFeeDelta": 5, "maxFeePerGas": 100,
+        "slippage": DBOTX_SLIPPAGE,
+    }).encode("utf-8")
+    req = urllib.request.Request(DBOTX_SWAP_URL, data=body, method="POST")
+    req.add_header("X-API-KEY", DBOTX_KEY)
+    req.add_header("Content-Type", "application/json")
+    req.add_header("accept", "application/json")
+    req.add_header("User-Agent", DBOTX_UA)
+    req.add_header("Origin", "https://dbotx.com")
+    req.add_header("Referer", "https://dbotx.com/")
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        if data.get("err") is False:
+            return True, str((data.get("res") or {}).get("id", ""))[:80]
+        return False, str(data)[:200]
+    except Exception as e:
+        return False, "{} {}".format(type(e).__name__, str(e)[:120])
+
+
+def dbotx_buy_once(address, chain="bsc"):
+    """同一合约只买一次；买入记录写在仓库 cloud_dbotx_bought.json。"""
+    low = address.lower()
+    try:
+        obj, sha = get_file(DBOTX_BOUGHT_PATH)
+        if not isinstance(obj, dict):
+            obj = {}
+    except Exception:
+        obj, sha = {}, None
+    if low in obj:
+        return True, "already bought"
+    ok, info = dbotx_buy(address, chain)
+    if ok:
+        obj[low] = {"t": int(time.time()), "order": str(info)[:120]}
+        try:
+            put_file(DBOTX_BOUGHT_PATH, obj, "dbotx buy " + low[:12], sha)
+        except Exception as e:
+            log("dbotx 记录写入失败：{} {}".format(type(e).__name__, str(e)[:60]))
+    return ok, info
+
+
 def render(addr, fields, occurrence, kol=None):
     label = CHAIN_LABEL.get((addr.get("chain") or "").lower(),
                             "BSC" if addr["kind"] == "evm" else "SOL")
@@ -599,6 +663,15 @@ async def main():
                 st["pushed"][key] = occurrence
                 st["pending"].pop(key, None)
                 log("云端推送成功 第 {} 次：{}".format(occurrence, addr["address"]))
+                chain_v = addr.get("chain") or detect_chain("", addr["address"])
+                if occurrence == 2 and chain_v == "bsc":
+                    holders = (kol or (None, None))[0]
+                    if holders is not None and holders >= 1:
+                        b_ok, b_info = await asyncio.to_thread(dbotx_buy_once, addr["address"], "bsc")
+                        log("dbotx 模拟买入{}：{} BNB 止盈+50%/止损-50% → {}".format(
+                            "成功" if b_ok else "失败", DBOTX_BUY_AMOUNT, b_info))
+                    else:
+                        log("dbotx 不买：KOL 人数 {} 不足 1".format(holders))
                 return
             except Exception as e:
                 log("云端推送失败({}/3)：{} {}".format(attempt, type(e).__name__, str(e)[:90]))
