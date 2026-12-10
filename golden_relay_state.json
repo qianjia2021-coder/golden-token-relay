@@ -2188,7 +2188,8 @@
    2384558
   ],
   "0x79404b07254bebcdd4a2a67ab7b3a959d12f7777": [
-   2425040
+   2425040,
+   2425071
   ],
   "25repbq9t27ka3qqhuoeiqg2ha61bfbevusne9fzpurp": [
    2422205
@@ -6593,6 +6594,7 @@
   "0xf78c7ab3082b6b82db47bd2517478ff404f37777": 2,
   "0x929345ffdd4313e335280298ffbee2e116bd7777": 4,
   "0x659e7ea146b430c79306158302a26ee3c62a7777": 8,
+  "0x79404b07254bebcdd4a2a67ab7b3a959d12f7777": 2,
   "0x6611c4e48ff07fbb975766ce3321c7e0a17386cd": 1,
   "0x4787d8961665660afb429715e42c01c0bde87777": 10,
   "0x210c5d1a0ec91383ef605175666969915ad77777": 2,
@@ -7362,8 +7364,24 @@
    "msg_id": 2425064,
    "ts": 1796886946,
    "attempts": 1
+  },
+  "0x79404b07254bebcdd4a2a67ab7b3a959d12f7777": {
+   "address": "0x79404b07254bebcdd4a2a67ab7b3a959d12f7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "厨师小猫",
+    "symbol": "周继平",
+    "mcap": "25.1K USD (2.5万)",
+    "holders": "243",
+    "created": "14分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2425071,
+   "ts": 1796887136,
+   "attempts": 1
   }
  },
- "last_msg_id": 2425070,
- "updated": 1796887103
+ "last_msg_id": 2425071,
+ "updated": 1796887136
 }
