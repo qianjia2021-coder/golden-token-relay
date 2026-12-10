@@ -1194,7 +1194,8 @@
    2424041
   ],
   "0x054c2d3bb6a0df71f396f93a8d719b355f7a7777": [
-   2427654
+   2427654,
+   2427848
   ],
   "0x034615f884af4651168bbf3588be1750c8e77777": [
    2385031
@@ -6761,6 +6762,7 @@
   "0x0ae6f755508a6862aa2a015dd0d2c95e83207777": 5,
   "0x752611b786a3e79c3c5ddfdbc257914a20eaffff": 2,
   "0x428afad5b19b716de7fb5d1c68db643794d048f9": 6,
+  "0x054c2d3bb6a0df71f396f93a8d719b355f7a7777": 2,
   "0x99d9b7d2c826fe1bdb0cdb4389077ea350527777": 11,
   "81tw4gteh4anssakcobhoznx9ag8aiyobxfvezjkpump": 1,
   "0xd3eb6886616e7a0903a7b1caf1ed44a6f9d77777": 1,
@@ -7827,8 +7829,24 @@
    "msg_id": 2427722,
    "ts": 1796915907,
    "attempts": 1
+  },
+  "0x054c2d3bb6a0df71f396f93a8d719b355f7a7777": {
+   "address": "0x054c2d3bb6a0df71f396f93a8d719b355f7a7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "White Eagle",
+    "symbol": "白色雄鹰",
+    "mcap": "31.6K USD (3.2万)",
+    "holders": "237",
+    "created": "2小时36分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2427848,
+   "ts": 1796917165,
+   "attempts": 1
   }
  },
- "last_msg_id": 2427845,
- "updated": 1796917132
+ "last_msg_id": 2427853,
+ "updated": 1796917165
 }
