@@ -4154,7 +4154,8 @@
    2401317
   ],
   "0xaccaf988e4d2fdfcb43d6794ecf10b4c8ca77777": [
-   2427870
+   2427870,
+   2427923
   ],
   "0x1576f3999113abc1b45ce0c4417a06f625456402": [
    2423337,
@@ -7210,6 +7211,7 @@
   "0xee380fe6b7ad12b115fca0c27096fa89cfdc964c": 11,
   "0x56cc4e349c9be369a3d4b779a668aac43b6a7777": 2,
   "0x282dbab0018b1327fa20817bfc0249bd07237777": 1,
+  "0xaccaf988e4d2fdfcb43d6794ecf10b4c8ca77777": 2,
   "0x1576f3999113abc1b45ce0c4417a06f625456402": 2,
   "0x114d5ab8f441f810ad12b9bf98a2bee2d5237777": 2,
   "0x9fab6c051eefec2249c136faaf73e931ffec7777": 1,
@@ -7868,8 +7870,24 @@
    "msg_id": 2427854,
    "ts": 1796917201,
    "attempts": 1
+  },
+  "0xaccaf988e4d2fdfcb43d6794ecf10b4c8ca77777": {
+   "address": "0xaccaf988e4d2fdfcb43d6794ecf10b4c8ca77777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "羊年春晚吉祥物",
+    "symbol": "祥祥",
+    "mcap": "11.4K USD (1.1万)",
+    "holders": "90",
+    "created": "19分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2427923,
+   "ts": 1796917670,
+   "attempts": 1
   }
  },
- "last_msg_id": 2427921,
- "updated": 1796917636
+ "last_msg_id": 2427925,
+ "updated": 1796917670
 }
