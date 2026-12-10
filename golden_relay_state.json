@@ -637,7 +637,8 @@
    2420707
   ],
   "0x0e5d64e6037a1d803bd6766ee58298c3d41d7777": [
-   2427837
+   2427837,
+   2427854
   ],
   "0x256338c115230ccd68dd356f3d4ea7720bd37777": [
    2399760,
@@ -6685,6 +6686,7 @@
   "0x4ef8e98a5b3ae1b3928521048efd04057d3d7777": 1,
   "csk6nz4xefrn5qnt1jqmsolptxa41infnwg8yn4ddrmz": 5,
   "9jenyupkjj5cgwq6ryslytfaqb21hqiecpxrdoxepump": 3,
+  "0x0e5d64e6037a1d803bd6766ee58298c3d41d7777": 2,
   "0x256338c115230ccd68dd356f3d4ea7720bd37777": 3,
   "0xa1de0c697ad1edcbf15802dbab4d67d2de807777": 3,
   "0x3df203a0e7f15daca5ee6d57b9926f40091a7777": 4,
@@ -7845,8 +7847,24 @@
    "msg_id": 2427848,
    "ts": 1796917165,
    "attempts": 1
+  },
+  "0x0e5d64e6037a1d803bd6766ee58298c3d41d7777": {
+   "address": "0x0e5d64e6037a1d803bd6766ee58298c3d41d7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "火柴人打飞机",
+    "symbol": "打火机",
+    "mcap": "5.2K USD (0.5万)",
+    "holders": "33",
+    "created": "23分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2427854,
+   "ts": 1796917201,
+   "attempts": 1
   }
  },
- "last_msg_id": 2427853,
- "updated": 1796917167
+ "last_msg_id": 2427862,
+ "updated": 1796917201
 }
