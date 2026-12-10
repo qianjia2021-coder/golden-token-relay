@@ -1302,7 +1302,8 @@
    2415494
   ],
   "0xbdbc5a1b12b11229da25a0d9e0652be0536a7777": [
-   2424743
+   2424743,
+   2424757
   ],
   "0x69588fbcaf6df11d470490f8a0b47d2cab977777": [
    2375664,
@@ -6441,6 +6442,7 @@
   "0x07a8cd9b4e4fd01c203842dfcd3a1b2a104c7777": 4,
   "0xd282dd54ca555b883ec829a5841fee8e1676ffff": 23,
   "0x504c11d9d2a9d64f53138af567b9f9d3dd507777": 1,
+  "0xbdbc5a1b12b11229da25a0d9e0652be0536a7777": 2,
   "0xbc36b463a1960a3e55d7a51e6d94c12af60e7777": 1,
   "0x69588fbcaf6df11d470490f8a0b47d2cab977777": 5,
   "0xf499c7a7bcc021d9ee53732828480375ea427777": 11,
@@ -7252,8 +7254,24 @@
    "msg_id": 2424706,
    "ts": 1796882619,
    "attempts": 1
+  },
+  "0xbdbc5a1b12b11229da25a0d9e0652be0536a7777": {
+   "address": "0xbdbc5a1b12b11229da25a0d9e0652be0536a7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "You only have to get rich once",
+    "symbol": "1",
+    "mcap": "55.1K USD (5.5万)",
+    "holders": "399",
+    "created": "8分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2424757,
+   "ts": 1796883149,
+   "attempts": 1
   }
  },
- "last_msg_id": 2424753,
- "updated": 1796883117
+ "last_msg_id": 2424759,
+ "updated": 1796883150
 }
