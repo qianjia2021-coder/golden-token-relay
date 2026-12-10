@@ -1882,7 +1882,8 @@
    2410870
   ],
   "0xd8a8e6412d081557ba4c1fd0a376a590cc5f7777": [
-   2426796
+   2426796,
+   2427722
   ],
   "0x21130f03f1f08deec12b1369125b4a7539af538a": [
    2409250
@@ -6841,6 +6842,7 @@
   "0x4e544acf4d78b99fcbc634575078e32ed8287777": 21,
   "0xf82150cf28414abe70c2f9c3fb2170502a1e7777": 2,
   "0x0e6ddc488ec8f739dc32291e7cdd8fe511227777": 25,
+  "0xd8a8e6412d081557ba4c1fd0a376a590cc5f7777": 2,
   "2unp2obxtj7bqegfgnc3jxsb5y2knxsqjxqndnckyriy": 1,
   "0x24277673546db6919b28409233a2fe72270a7777": 3,
   "0x30dc78f288911c51b489f3bc555eccff9f857777": 5,
@@ -7792,8 +7794,24 @@
    "msg_id": 2427543,
    "ts": 1796914533,
    "attempts": 1
+  },
+  "0xd8a8e6412d081557ba4c1fd0a376a590cc5f7777": {
+   "address": "0xd8a8e6412d081557ba4c1fd0a376a590cc5f7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "扭羊歌",
+    "symbol": "扭羊歌",
+    "mcap": "7.8K USD (0.8万)",
+    "holders": "73",
+    "created": "69天11小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2427722,
+   "ts": 1796915907,
+   "attempts": 1
   }
  },
- "last_msg_id": 2427720,
- "updated": 1796915875
+ "last_msg_id": 2427724,
+ "updated": 1796915908
 }
