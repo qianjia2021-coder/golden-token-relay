@@ -2574,7 +2574,8 @@
    2380072
   ],
   "0x705d3219ee4e29a6430ff47dc77be38cf6da7777": [
-   2419864
+   2419864,
+   2424187
   ],
   "0x3c07b8dd27dc76a20daeafc3f6d04f8c52a67777": [
    2419934
@@ -6540,6 +6541,7 @@
   "dhlqhemqtimwuhdiq2nr4jdluhnrxhmfj2ofmpdipump": 1,
   "0xee5c3159370bf69d7ba1186b7c6d8dac207a7777": 1,
   "0x4bfdb6fe660ba6bfba588829a46e38d99e7d7777": 3,
+  "0x705d3219ee4e29a6430ff47dc77be38cf6da7777": 2,
   "0x4e4ee62d4301df6090447965ab93b1bdc3907777": 4,
   "0xe55296ff1ccf6f6136cf00e552e46ef69e30a3e2": 1,
   "0x5f1ba9af3fa031c2b01f7b80e2aeb1b8d4df7777": 4,
@@ -7127,8 +7129,24 @@
    "msg_id": 2423807,
    "ts": 1796871403,
    "attempts": 1
+  },
+  "0x705d3219ee4e29a6430ff47dc77be38cf6da7777": {
+   "address": "0x705d3219ee4e29a6430ff47dc77be38cf6da7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "丁未",
+    "symbol": "丁未",
+    "mcap": "168.4K USD (16.8万)",
+    "holders": "217",
+    "created": "48天5小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2424187,
+   "ts": 1796876392,
+   "attempts": 1
   }
  },
- "last_msg_id": 2424184,
- "updated": 1796876359
+ "last_msg_id": 2424188,
+ "updated": 1796876392
 }
