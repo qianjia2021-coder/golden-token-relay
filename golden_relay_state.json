@@ -4459,7 +4459,8 @@
    2388626
   ],
   "0x752611b786a3e79c3c5ddfdbc257914a20eaffff": [
-   2425061
+   2425061,
+   2425064
   ],
   "0x8d9d793010bfb18e2b68bb3d79aa954bcff87777": [
    2389110
@@ -6938,6 +6939,7 @@
   "0xcbb87693555d74d7cad2213aa51b3f1f8bf97777": 5,
   "beoxqg6y19bcilnzdjy1dcnzmvdowsdkthvhbxr5pump": 1,
   "0x078bc5c71e0ba91b92f6cf6a0d59c21c3f747777": 6,
+  "0x752611b786a3e79c3c5ddfdbc257914a20eaffff": 2,
   "adv7hx6pevcheod2xm57kzznngsuernkungrdvcipk2v": 2,
   "8rgqodlx6quxwr4mtvmuefikvtdlj36rogs7i2ggr3xu": 3,
   "0x7bb2ddefb855fd5f362f86b4bdaaa1e61b937777": 5,
@@ -7342,8 +7344,24 @@
    "msg_id": 2425015,
    "ts": 1796885736,
    "attempts": 1
+  },
+  "0x752611b786a3e79c3c5ddfdbc257914a20eaffff": {
+   "address": "0x752611b786a3e79c3c5ddfdbc257914a20eaffff",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "BAKE4",
+    "symbol": "BAKE4",
+    "mcap": "39.0K USD (3.9万)",
+    "holders": "283",
+    "created": "8分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2425064,
+   "ts": 1796886946,
+   "attempts": 1
   }
  },
- "last_msg_id": 2425062,
- "updated": 1796886913
+ "last_msg_id": 2425065,
+ "updated": 1796886946
 }
