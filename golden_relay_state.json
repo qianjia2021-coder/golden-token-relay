@@ -2576,7 +2576,8 @@
    2408528
   ],
   "0xd081715a7307f5436eaa87cbf2e7f3c0ee32ffff": [
-   2425010
+   2425010,
+   2425015
   ],
   "grapsjgp5gx9ynihrwlrw29qh1klkdld58ugqrribags": [
    2418098,
@@ -6627,6 +6628,7 @@
   "0xa00f8af7e885f2062fad044015108091e70d7777": 2,
   "0xb50873efd8f9d1869d9b9488ee1b9c4b1fa18b01": 5,
   "0x6ca0dcd4434982748bd810dc8e939c6559a37777": 5,
+  "0xd081715a7307f5436eaa87cbf2e7f3c0ee32ffff": 2,
   "grapsjgp5gx9ynihrwlrw29qh1klkdld58ugqrribags": 3,
   "0xcc850b057c92f28c5bfdc14dba2fe165728b7777": 3,
   "0xe6f4662166d93086d7a6d8def6b830e8d3d87777": 3,
@@ -7309,8 +7311,24 @@
    "msg_id": 2424958,
    "ts": 1796884901,
    "attempts": 1
+  },
+  "0xd081715a7307f5436eaa87cbf2e7f3c0ee32ffff": {
+   "address": "0xd081715a7307f5436eaa87cbf2e7f3c0ee32ffff",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "Test Token",
+    "symbol": "TST",
+    "mcap": "6.1K USD (0.6万)",
+    "holders": "67",
+    "created": "4小时24分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2425015,
+   "ts": 1796885736,
+   "attempts": 1
   }
  },
- "last_msg_id": 2425013,
- "updated": 1796885704
+ "last_msg_id": 2425015,
+ "updated": 1796885737
 }
