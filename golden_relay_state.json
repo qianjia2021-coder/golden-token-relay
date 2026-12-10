@@ -1305,7 +1305,8 @@
    2387134
   ],
   "0xf6bedd9da1cd549d11fecc32c3d6ed32aafa7777": [
-   2425629
+   2425629,
+   2425645
   ],
   "0x00d78f95915073a5aeca6fb269041e6846657777": [
    2397418,
@@ -6538,6 +6539,7 @@
   "0x278dd591db6b62e75ab8165683d8ac8471b37777": 2,
   "856eo2q9frc5wb9gxafpur4sdahiod3bp6z6bgbopump": 1,
   "0xe8db71a513c29451596bf1aa86c2927e8cfc7777": 1,
+  "0xf6bedd9da1cd549d11fecc32c3d6ed32aafa7777": 2,
   "0x00d78f95915073a5aeca6fb269041e6846657777": 3,
   "0x847c5fe7ead076e1698ef37377def1b3b6b461a7": 1,
   "0xdf66412a40ba821608b89b426e52ef545a657777": 2,
@@ -7433,8 +7435,24 @@
    "msg_id": 2425149,
    "ts": 1796888837,
    "attempts": 1
+  },
+  "0xf6bedd9da1cd549d11fecc32c3d6ed32aafa7777": {
+   "address": "0xf6bedd9da1cd549d11fecc32c3d6ed32aafa7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "咪咪仙人",
+    "symbol": "暖橘",
+    "mcap": "24.2K USD (2.4万)",
+    "holders": "174",
+    "created": "56分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2425645,
+   "ts": 1796892587,
+   "attempts": 1
   }
  },
- "last_msg_id": 2425644,
- "updated": 1796892554
+ "last_msg_id": 2425645,
+ "updated": 1796892587
 }
