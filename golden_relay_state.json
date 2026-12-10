@@ -2483,7 +2483,8 @@
    2397229
   ],
   "0xae3825368a682ecddb8880eda97b8c7dfebcffff": [
-   2427519
+   2427519,
+   2427556
   ],
   "0xbdc4ce7c4718d20498e7d549751ff336690eb6d7": [
    2395916,
@@ -6931,6 +6932,7 @@
   "0x78a0dfdfb24203154015fa383c89f08aa05e7777": 3,
   "0x18c9ac2e7160e6ac735722dd1d67c79e31df7777": 2,
   "9tphqtj2d8jmzjjzzsf9mcfncembajsqjpj56pzspump": 3,
+  "0xae3825368a682ecddb8880eda97b8c7dfebcffff": 2,
   "0xbdc4ce7c4718d20498e7d549751ff336690eb6d7": 3,
   "0x287c393d210aaed7624e8fabb42e6f0ab4cf7777": 1,
   "0x847c5fe7ead076e1698ef37377def1b3b6b461a7": 1,
@@ -7779,8 +7781,24 @@
    "msg_id": 2427543,
    "ts": 1796914533,
    "attempts": 1
+  },
+  "0xae3825368a682ecddb8880eda97b8c7dfebcffff": {
+   "address": "0xae3825368a682ecddb8880eda97b8c7dfebcffff",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "奶蛙",
+    "symbol": "奶蛙",
+    "mcap": "8.5K USD (0.8万)",
+    "holders": "40",
+    "created": "95天8小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2427556,
+   "ts": 1796914592,
+   "attempts": 1
   }
  },
- "last_msg_id": 2427554,
- "updated": 1796914559
+ "last_msg_id": 2427558,
+ "updated": 1796914592
 }
