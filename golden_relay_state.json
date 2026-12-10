@@ -3960,7 +3960,8 @@
    2393816
   ],
   "0xf1968bea106e7f7411994fe00e37de08af747777": [
-   2428110
+   2428110,
+   2428133
   ],
   "0xb797e101b46961ce340b5ed03d5523fb39957777": [
    2407881,
@@ -7208,6 +7209,7 @@
   "0x4ffedee20946db3888216dfa24570db2dacd7777": 4,
   "0x9c10082d92909ce12a360cbef67bf4b74f907777": 2,
   "0xffe5450b1316ab3aa12fc27b91a85e5c5f5876ea": 4,
+  "0xf1968bea106e7f7411994fe00e37de08af747777": 2,
   "0xb797e101b46961ce340b5ed03d5523fb39957777": 5,
   "eqxwicynv7aowxy2hzdwnoykwm81sklfuzkugse3pump": 2,
   "0xb255f52a372770eba0130d561c7d3955ea927777": 1,
@@ -7934,8 +7936,24 @@
    "msg_id": 2427963,
    "ts": 1796918211,
    "attempts": 1
+  },
+  "0xf1968bea106e7f7411994fe00e37de08af747777": {
+   "address": "0xf1968bea106e7f7411994fe00e37de08af747777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "AY KANYSH",
+    "symbol": "AYKANYSH",
+    "mcap": "41.8K USD (4.2万)",
+    "holders": "256",
+    "created": "21分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2428133,
+   "ts": 1796926506,
+   "attempts": 1
   }
  },
- "last_msg_id": 2428131,
- "updated": 1796926474
+ "last_msg_id": 2428137,
+ "updated": 1796926507
 }
