@@ -3673,7 +3673,8 @@
    2391706
   ],
   "0x144e63b581d43ed38b534791163e9b36773c7777": [
-   2423602
+   2423602,
+   2423698
   ],
   "0x2ee49bd275aaf435224945c4706c98d8cc927777": [
    2382291,
@@ -6646,6 +6647,7 @@
   "0xa4ca4968126c7fa6227c682d27bff8d8bca87777": 4,
   "0x9275fb896b67f30c9467d7c76ec5f080253f481a": 9,
   "0xc51fdfe21ffe26298f86f774725890c17a547777": 1,
+  "0x144e63b581d43ed38b534791163e9b36773c7777": 2,
   "0x7c5f717b5b0285e45baa530341e1bede35347777": 1,
   "0x2ee49bd275aaf435224945c4706c98d8cc927777": 5,
   "eepng77zpn9fbgbt4xsrjwuxnccmbyq3htwescytpump": 1,
@@ -7027,8 +7029,24 @@
    "msg_id": 2423650,
    "ts": 1796868990,
    "attempts": 1
+  },
+  "0x144e63b581d43ed38b534791163e9b36773c7777": {
+   "address": "0x144e63b581d43ed38b534791163e9b36773c7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "白左",
+    "symbol": "白左",
+    "mcap": "19.8K USD (2.0万)",
+    "holders": "128",
+    "created": "15分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2423698,
+   "ts": 1796869307,
+   "attempts": 1
   }
  },
- "last_msg_id": 2423696,
- "updated": 1796869273
+ "last_msg_id": 2423702,
+ "updated": 1796869307
 }
