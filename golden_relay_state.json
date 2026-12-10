@@ -553,7 +553,8 @@
    2389980
   ],
   "0x3b44c4e81e4ddee5183c495da20ed10c49e27777": [
-   2423784
+   2423784,
+   2423807
   ],
   "0x93ad9e26a072a5d7cd6bb36156733e4449787777": [
    2374582
@@ -6218,6 +6219,7 @@
   "0xdc8779d4ff97e2c091138e211a84f1a952da7777": 1,
   "0xd4bc80146ee610023876cbe642740b9b994b7777": 3,
   "0xe4cfcb0780d1aa93801f29c3668b99a252f27777": 3,
+  "0x3b44c4e81e4ddee5183c495da20ed10c49e27777": 2,
   "9jenyupkjj5cgwq6ryslytfaqb21hqiecpxrdoxepump": 3,
   "cek7gaplwhsralud3wxdogmx1mkypvf3vperectipump": 1,
   "aupon7cveyerk3e7ydut9qmgu5hegkqsxzo9nizdpump": 1,
@@ -7060,8 +7062,24 @@
    "msg_id": 2423698,
    "ts": 1796869307,
    "attempts": 1
+  },
+  "0x3b44c4e81e4ddee5183c495da20ed10c49e27777": {
+   "address": "0x3b44c4e81e4ddee5183c495da20ed10c49e27777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "All Lives Matter",
+    "symbol": "ALL",
+    "mcap": "14.3K USD (1.4万)",
+    "holders": "107",
+    "created": "19分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2423807,
+   "ts": 1796871403,
+   "attempts": 1
   }
  },
- "last_msg_id": 2423805,
- "updated": 1796871350
+ "last_msg_id": 2423807,
+ "updated": 1796871403
 }
