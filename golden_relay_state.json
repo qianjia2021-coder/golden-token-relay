@@ -5124,7 +5124,8 @@
    2401605
   ],
   "0x83a6c9f519dd4955bfe459849d325d9704f37777": [
-   2427312
+   2427312,
+   2427543
   ],
   "61hqppubgqc1k11lstekusrnw6ayrko8qwqbmvbjpump": [
    2383948
@@ -7304,6 +7305,7 @@
   "0x5e677b8c547e1e72e3883216e0761446333cbe01": 2,
   "0xd4787dd16f5c95239fcbd49b388e0b08e4377777": 1,
   "0x6e296174794c466677b3ee0e551c90b742257777": 1,
+  "0x83a6c9f519dd4955bfe459849d325d9704f37777": 2,
   "eldqpyv3mva1qvii2pebjmv7ltbsqmt7igrryuf9pump": 2,
   "0x916c3d0aee273bbdc0e8ee13824abb672b057777": 1,
   "0xaa944ef7db14df2d63c7a8d0d16faed58038cccc": 1,
@@ -7761,8 +7763,24 @@
    "msg_id": 2427523,
    "ts": 1796914451,
    "attempts": 1
+  },
+  "0x83a6c9f519dd4955bfe459849d325d9704f37777": {
+   "address": "0x83a6c9f519dd4955bfe459849d325d9704f37777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "买10卖10分红U",
+    "symbol": "分U分麻",
+    "mcap": "15.5K USD (1.6万)",
+    "holders": "119",
+    "created": "52分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2427543,
+   "ts": 1796914533,
+   "attempts": 1
   }
  },
- "last_msg_id": 2427539,
- "updated": 1796914500
+ "last_msg_id": 2427546,
+ "updated": 1796914533
 }
