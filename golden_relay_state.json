@@ -7107,24 +7107,8 @@
    "msg_id": 2423807,
    "ts": 1796871403,
    "attempts": 1
-  },
-  "0x4c552ae737955030b4e8cd268445b1dc75d77777": {
-   "address": "0x4c552ae737955030b4e8cd268445b1dc75d77777",
-   "kind": "evm",
-   "chain": "bsc",
-   "fields": {
-    "name": "Quantum Pepe",
-    "symbol": "量子佩佩",
-    "mcap": "12.7K USD (1.3万)",
-    "holders": "86",
-    "created": "4分钟前"
-   },
-   "occurrence": 2,
-   "msg_id": 2424070,
-   "ts": 1796874025,
-   "attempts": 1
   }
  },
  "last_msg_id": 2424071,
- "updated": 1796874026
+ "updated": 1796874027
 }
