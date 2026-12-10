@@ -371,7 +371,8 @@
    2383464
   ],
   "0xa90a8bd176db722c4de7cc784821c8dc8692ffff": [
-   2423674
+   2423674,
+   2427372
   ],
   "0x9146d40fd13b05f7f81efaa0d4c702c1c3a97777": [
    2374207,
@@ -6598,6 +6599,7 @@
   "0xe21339cab3bd08d10e2f35e0ad58893124d17777": 2,
   "0x779002c410ddd743a59322aa73eee205a1de7777": 28,
   "0xd865a4ad63303f815a96f0e094131d7a9d857777": 3,
+  "0xa90a8bd176db722c4de7cc784821c8dc8692ffff": 2,
   "0x9146d40fd13b05f7f81efaa0d4c702c1c3a97777": 7,
   "0x8619a46479e1bbf97fcc4aa5d7bd84471a077777": 2,
   "0xae02171103d3777033b5a590943475751ff97777": 6,
@@ -7711,8 +7713,24 @@
    "msg_id": 2426846,
    "ts": 1796910914,
    "attempts": 1
+  },
+  "0xa90a8bd176db722c4de7cc784821c8dc8692ffff": {
+   "address": "0xa90a8bd176db722c4de7cc784821c8dc8692ffff",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "团结就是力量",
+    "symbol": "团结",
+    "mcap": "12.8K USD (1.3万)",
+    "holders": "141",
+    "created": "1天3小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2427372,
+   "ts": 1796913905,
+   "attempts": 1
   }
  },
- "last_msg_id": 2427370,
- "updated": 1796913872
+ "last_msg_id": 2427375,
+ "updated": 1796913906
 }
