@@ -4411,7 +4411,8 @@
    2407704
   ],
   "0xcbb87693555d74d7cad2213aa51b3f1f8bf97777": [
-   2423300
+   2423300,
+   2424706
   ],
   "0x20f67464c00740ca7b0d0e47ab77e47c89a57777": [
    2402718
@@ -6885,6 +6886,7 @@
   "0xe4043e169f7246e970da0b3c296ccc809d457777": 2,
   "8qauqpevlpll7yy8qrh9u3bm2xfqgahrrsc3ide7pump": 2,
   "8szpzjgp9xbgwecmmwldnzkpwfr981yspaga5eh8pump": 3,
+  "0xcbb87693555d74d7cad2213aa51b3f1f8bf97777": 2,
   "beoxqg6y19bcilnzdjy1dcnzmvdowsdkthvhbxr5pump": 1,
   "0x078bc5c71e0ba91b92f6cf6a0d59c21c3f747777": 6,
   "adv7hx6pevcheod2xm57kzznngsuernkungrdvcipk2v": 2,
@@ -7227,8 +7229,24 @@
    "msg_id": 2424652,
    "ts": 1796881715,
    "attempts": 1
+  },
+  "0xcbb87693555d74d7cad2213aa51b3f1f8bf97777": {
+   "address": "0xcbb87693555d74d7cad2213aa51b3f1f8bf97777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "满仓",
+    "symbol": "满仓",
+    "mcap": "20.4K USD (2.0万)",
+    "holders": "141",
+    "created": "7小时6分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2424706,
+   "ts": 1796882619,
+   "attempts": 1
   }
  },
- "last_msg_id": 2424703,
- "updated": 1796882586
+ "last_msg_id": 2424706,
+ "updated": 1796882619
 }
