@@ -1934,7 +1934,8 @@
    2396539
   ],
   "13hvz5g2ft47f83e8xo5vyqcvbbgd1m75scsfcbwqui": [
-   2422169
+   2422169,
+   2426505
   ],
   "0x705d3219ee4e29a6430ff47dc77be38cf6da7777": [
    2419864,
@@ -7608,6 +7609,6 @@
    "attempts": 1
   }
  },
- "last_msg_id": 2426503,
- "updated": 1796906002
+ "last_msg_id": 2426505,
+ "updated": 1796906047
 }
