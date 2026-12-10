@@ -1032,7 +1032,8 @@
    2375696
   ],
   "0xcd4055c6a1fc89b7fbfc644f976fdafaff94ffff": [
-   2424939
+   2424939,
+   2424958
   ],
   "0x6406ac9558816c5b6daf6b434dab002d10377777": [
    2395682,
@@ -6431,6 +6432,7 @@
   "0x63fbaec1748e0eaa96b8fe79ca8264dfe3ee7777": 2,
   "0xed163b9b576050d0debb94338ae3219664c17777": 5,
   "0xdc8abb9ac1c534615215c47c6aaaaf1153897777": 3,
+  "0xcd4055c6a1fc89b7fbfc644f976fdafaff94ffff": 2,
   "0x6406ac9558816c5b6daf6b434dab002d10377777": 4,
   "0xee4c6b5229fc330c6b5362830053c9c40c687777": 1,
   "0xf82150cf28414abe70c2f9c3fb2170502a1e7777": 2,
@@ -7282,8 +7284,24 @@
    "msg_id": 2424757,
    "ts": 1796883149,
    "attempts": 1
+  },
+  "0xcd4055c6a1fc89b7fbfc644f976fdafaff94ffff": {
+   "address": "0xcd4055c6a1fc89b7fbfc644f976fdafaff94ffff",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "TST",
+    "symbol": "TST",
+    "mcap": "13.1K USD (1.3万)",
+    "holders": "199",
+    "created": "12分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2424958,
+   "ts": 1796884901,
+   "attempts": 1
   }
  },
- "last_msg_id": 2424954,
- "updated": 1796884867
+ "last_msg_id": 2424958,
+ "updated": 1796884901
 }
