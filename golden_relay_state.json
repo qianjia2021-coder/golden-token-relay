@@ -800,7 +800,8 @@
    2423698
   ],
   "0x6c4471f07cd93af4071e60acc4686137e1fb7777": [
-   2424622
+   2424622,
+   2424652
   ],
   "kq7vlohayf8pmdby92uzmdnhyiod9khpj66hjgz9cbd": [
    2391771,
@@ -6358,6 +6359,7 @@
   "0x100cf690d805679472cdf611bfb882f9e6677777": 1,
   "0xf3a76cc214f56f95297deff9626a89546f0f7777": 1,
   "0x144e63b581d43ed38b534791163e9b36773c7777": 2,
+  "0x6c4471f07cd93af4071e60acc4686137e1fb7777": 2,
   "0x3df21f5da6b3863b8fcf493ba7a923d877a67777": 4,
   "kq7vlohayf8pmdby92uzmdnhyiod9khpj66hjgz9cbd": 5,
   "0x24277673546db6919b28409233a2fe72270a7777": 3,
@@ -7204,8 +7206,24 @@
    "msg_id": 2424187,
    "ts": 1796876392,
    "attempts": 1
+  },
+  "0x6c4471f07cd93af4071e60acc4686137e1fb7777": {
+   "address": "0x6c4471f07cd93af4071e60acc4686137e1fb7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "羊财一响，黄金万两",
+    "symbol": "羊财",
+    "mcap": "9.5K USD (0.9万)",
+    "holders": "2182",
+    "created": ""
+   },
+   "occurrence": 2,
+   "msg_id": 2424652,
+   "ts": 1796881715,
+   "attempts": 1
   }
  },
- "last_msg_id": 2424650,
- "updated": 1796881682
+ "last_msg_id": 2424652,
+ "updated": 1796881715
 }
