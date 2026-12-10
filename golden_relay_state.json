@@ -7781,24 +7781,8 @@
    "msg_id": 2427543,
    "ts": 1796914533,
    "attempts": 1
-  },
-  "0xae3825368a682ecddb8880eda97b8c7dfebcffff": {
-   "address": "0xae3825368a682ecddb8880eda97b8c7dfebcffff",
-   "kind": "evm",
-   "chain": "bsc",
-   "fields": {
-    "name": "奶蛙",
-    "symbol": "奶蛙",
-    "mcap": "8.5K USD (0.8万)",
-    "holders": "40",
-    "created": "95天8小时前"
-   },
-   "occurrence": 2,
-   "msg_id": 2427556,
-   "ts": 1796914592,
-   "attempts": 1
   }
  },
  "last_msg_id": 2427558,
- "updated": 1796914592
+ "updated": 1796914594
 }
