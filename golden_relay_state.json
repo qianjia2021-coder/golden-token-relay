@@ -3998,7 +3998,8 @@
    2385288
   ],
   "0xa192d3c72c39a69165e352521fdfea6230407777": [
-   2431082
+   2431082,
+   2431500
   ],
   "0x5b58a2a706ee5041316dd3c95737c325bd337777": [
    2394542
@@ -7367,6 +7368,7 @@
   "0xee9701acfd1d525742e8fbeb58baefe9db767777": 1,
   "0xd59a64922185c38f1f94970078639daf02067777": 5,
   "0x45277e846597979db0c16c8ac2044e301bfc7777": 1,
+  "0xa192d3c72c39a69165e352521fdfea6230407777": 2,
   "h649hrtwulgwh68bzeq8ezqburvdloix8ckrcv3pump": 6,
   "0x4787d8961665660afb429715e42c01c0bde87777": 10,
   "0x507dbe75dee022a182ecabae7be9e12cb9917777": 2,
@@ -8751,8 +8753,24 @@
    "msg_id": 2431492,
    "ts": 1797012139,
    "attempts": 1
+  },
+  "0xa192d3c72c39a69165e352521fdfea6230407777": {
+   "address": "0xa192d3c72c39a69165e352521fdfea6230407777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "推粪球",
+    "symbol": "推粪球",
+    "mcap": "19.2K USD (1.9万)",
+    "holders": "673",
+    "created": "4小时17分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2431500,
+   "ts": 1797012462,
+   "attempts": 1
   }
  },
- "last_msg_id": 2431498,
- "updated": 1797012430
+ "last_msg_id": 2431500,
+ "updated": 1797012462
 }
