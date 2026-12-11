@@ -275,7 +275,8 @@
    2383127
   ],
   "0xf9fd79ce4efc6a4e6e42c17d0b56388288077777": [
-   2430778
+   2430778,
+   2430793
   ],
   "0x2c32b942c1f717ee5fa1d1beb901ea6d70887777": [
    2391526
@@ -7031,6 +7032,7 @@
   "fpqsvzxd65lorsjrvgmzhjqtyh1wrz57nnwlcim5pump": 1,
   "0x3132b12242d2093e18f82667a6cafa806e387777": 1,
   "0x801e9b30c469005e3e6f8679253f81c742877777": 2,
+  "0xf9fd79ce4efc6a4e6e42c17d0b56388288077777": 2,
   "0x5e2e74c36bb9b7beecab5f441f5d187cc01affff": 2,
   "0x3df21f5da6b3863b8fcf493ba7a923d877a67777": 4,
   "0x861ac907938d7be1575af8cc59207bf896a2ffff": 8,
@@ -8537,8 +8539,24 @@
    "msg_id": 2430266,
    "ts": 1796981819,
    "attempts": 1
+  },
+  "0xf9fd79ce4efc6a4e6e42c17d0b56388288077777": {
+   "address": "0xf9fd79ce4efc6a4e6e42c17d0b56388288077777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "WE WILL MAKE IT",
+    "symbol": "WWMI",
+    "mcap": "30.4K USD (3.0万)",
+    "holders": "407",
+    "created": "19分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2430793,
+   "ts": 1796997920,
+   "attempts": 1
   }
  },
- "last_msg_id": 2430791,
- "updated": 1796997867
+ "last_msg_id": 2430795,
+ "updated": 1796997920
 }
