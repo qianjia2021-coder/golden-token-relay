@@ -4190,6 +4190,9 @@
    2417796,
    2422893
   ],
+  "0xb47483f5ef5471fa4d2d5854b79a32400bf67777": [
+   2430266
+  ],
   "8tb6gxqbyqyfq9r4rh2f5hypvkntrsdermmwxbtfpump": [
    2418407,
    2418696,
@@ -6268,8 +6271,8 @@
   "0xb020a92f011910dee8b4c5c212fdad825b857777": 1796049625,
   "0x20ff0c7ef5fe4bc5d68b11816118b15d66629999": 1796198748,
   "0xaac14377f32c4892d570e4f53360b918c6457777": 1796973664,
-  "0x0b767a053ac9ebfb3800d6e7cc26be5446f57777": 1796937442,
   "0x6594cd4b54c4da067a27fb63f893e0329f657777": 1795696224,
+  "0x0b767a053ac9ebfb3800d6e7cc26be5446f57777": 1796937442,
   "0xd3f2f261c6159c222a95dfb76b0ecb0935507777": 1796057118,
   "0x7633393bb53e6f7918ade85d0211a4cf1149665d": 1796351546,
   "0x1501ee216eed4470ae89d0ae6310954c1e617777": 1796280061,
@@ -7317,7 +7320,7 @@
   "9wyjdc2nrfitskbbofdes6ytuo5nd7ahrbb12rojpump": 2,
   "0x8df3702ef425464a5b69c1372831939f86297777": 3,
   "0x3db4affd589e852d4dc7da420746fea78d2c7777": 7,
-  "0xb47483f5ef5471fa4d2d5854b79a32400bf67777": 1,
+  "0xb47483f5ef5471fa4d2d5854b79a32400bf67777": 2,
   "8tb6gxqbyqyfq9r4rh2f5hypvkntrsdermmwxbtfpump": 3,
   "0x6611c4e48ff07fbb975766ce3321c7e0a17386cd": 1,
   "6b5x3kexj4j8llvswa2mbqmhrrdbt85jo88sbb6apump": 2,
@@ -8419,8 +8422,24 @@
    "msg_id": 2430203,
    "ts": 1796979951,
    "attempts": 1
+  },
+  "0xb47483f5ef5471fa4d2d5854b79a32400bf67777": {
+   "address": "0xb47483f5ef5471fa4d2d5854b79a32400bf67777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "ジョージ",
+    "symbol": "George",
+    "mcap": "3.2K USD (0.3万)",
+    "holders": "60",
+    "created": "14天23小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2430266,
+   "ts": 1796981819,
+   "attempts": 1
   }
  },
- "last_msg_id": 2430264,
- "updated": 1796981785
+ "last_msg_id": 2430267,
+ "updated": 1796981820
 }
