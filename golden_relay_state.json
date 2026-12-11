@@ -4572,7 +4572,8 @@
    2407097
   ],
   "0x92a52e0c29b8818e219280ecffc12c35d12e7777": [
-   2428620
+   2428620,
+   2428678
   ],
   "0x4a8bc50cf024b3eb67392911469b6fd723457777": [
    2416178
@@ -7330,6 +7331,7 @@
   "0x112304e8047fc38e36d9fe1bfacedd6922957777": 4,
   "0x52df261c30af95929d9c3e8243f97b7ae6ed7777": 2,
   "0x7f9740528818a44e77ce688f300f8a1e73687777": 5,
+  "0x92a52e0c29b8818e219280ecffc12c35d12e7777": 2,
   "0x989622d449c4da0c3ad695677a8dd7b5b1257777": 1,
   "0xd38c1addd42271695e48c5d24ac5427273177777": 4,
   "0x1197d3323a09007be4a01f193b5bdb569f027777": 8,
@@ -7997,8 +7999,24 @@
    "msg_id": 2428133,
    "ts": 1796926506,
    "attempts": 1
+  },
+  "0x92a52e0c29b8818e219280ecffc12c35d12e7777": {
+   "address": "0x92a52e0c29b8818e219280ecffc12c35d12e7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "MOONCAT",
+    "symbol": "MOONCAT",
+    "mcap": "20.0K USD (2.0万)",
+    "holders": "248",
+    "created": "35分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2428678,
+   "ts": 1796953025,
+   "attempts": 1
   }
  },
- "last_msg_id": 2428676,
- "updated": 1796952992
+ "last_msg_id": 2428678,
+ "updated": 1796953025
 }
