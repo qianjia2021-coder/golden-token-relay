@@ -2492,7 +2492,8 @@
    2411783
   ],
   "0x60cb7b8b1e7439fc702008d004a68f8059217777": [
-   2431477
+   2431477,
+   2431492
   ],
   "0x19f0ffcb6e90b4bcbedb8f6339141fe185097777": [
    2429236
@@ -7681,6 +7682,7 @@
   "0x83f0653b69069db15dff55cf2598b08021487777": 1,
   "0xd662d66ec991a3eae4ecbda34327264c53d4cf38": 1,
   "4nudep46jxo3zffx17dtvgdsrw2pgghuvioxxlbypump": 8,
+  "0x60cb7b8b1e7439fc702008d004a68f8059217777": 2,
   "0xe4cfcb0780d1aa93801f29c3668b99a252f27777": 3,
   "egirrwvakqrd8gk7e4hnypcrormankino5ukty46pump": 1,
   "0x7731bf9ee2f367a5a563a34e5b610c14f75b7777": 6,
@@ -8732,8 +8734,24 @@
    "msg_id": 2431479,
    "ts": 1797011528,
    "attempts": 1
+  },
+  "0x60cb7b8b1e7439fc702008d004a68f8059217777": {
+   "address": "0x60cb7b8b1e7439fc702008d004a68f8059217777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "HODL",
+    "symbol": "HODL",
+    "mcap": "49.9K USD (5.0万)",
+    "holders": "247",
+    "created": "34分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2431492,
+   "ts": 1797012139,
+   "attempts": 1
   }
  },
- "last_msg_id": 2431488,
- "updated": 1797012106
+ "last_msg_id": 2431492,
+ "updated": 1797012140
 }
