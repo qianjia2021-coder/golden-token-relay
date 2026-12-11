@@ -4436,7 +4436,8 @@
    2420505
   ],
   "0x4b112e1ed0c0cb332d2b39e5dae3bba882f67777": [
-   2424613
+   2424613,
+   2429043
   ],
   "2pyskykmmxzhiwixvpxuvbmautk3pg7v86xqubospump": [
    2389441
@@ -7354,6 +7355,7 @@
   "0x256338c115230ccd68dd356f3d4ea7720bd37777": 3,
   "0x9b26642cb2f8dbf52dda088b1e2c0a71ed16ffff": 6,
   "0x696a77fa30ddd2f9529d446e41ef8b4e18c77777": 3,
+  "0x4b112e1ed0c0cb332d2b39e5dae3bba882f67777": 2,
   "0x8ac649fb550a30727a7b9ffbcb0f94b68e027777": 2,
   "0x5b4ee26395358db09d2e19920809f62d42f07777": 4,
   "0x30dc78f288911c51b489f3bc555eccff9f857777": 5,
@@ -8123,8 +8125,24 @@
    "msg_id": 2428958,
    "ts": 1796960004,
    "attempts": 1
+  },
+  "0x4b112e1ed0c0cb332d2b39e5dae3bba882f67777": {
+   "address": "0x4b112e1ed0c0cb332d2b39e5dae3bba882f67777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "蝴蝶股票",
+    "symbol": "蝴蝶股票",
+    "mcap": "348.1K USD (34.8万)",
+    "holders": "128270",
+    "created": "89天15小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2429043,
+   "ts": 1796961432,
+   "attempts": 1
   }
  },
- "last_msg_id": 2429037,
- "updated": 1796961399
+ "last_msg_id": 2429044,
+ "updated": 1796961432
 }
