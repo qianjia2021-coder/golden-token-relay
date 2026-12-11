@@ -2540,7 +2540,8 @@
    2422984
   ],
   "0x99af3012737ba9b80b688d84ea9d7f8a907f7777": [
-   2428736
+   2428736,
+   2428779
   ],
   "0xfe1049935c793a8ba171ea5f2e2c5562bed07777": [
    2374266
@@ -7063,6 +7064,7 @@
   "0x190b65d28b29401d905de6850d15ae29335e7777": 1,
   "0x78a0dfdfb24203154015fa383c89f08aa05e7777": 3,
   "2unp2obxtj7bqegfgnc3jxsb5y2knxsqjxqndnckyriy": 1,
+  "0x99af3012737ba9b80b688d84ea9d7f8a907f7777": 2,
   "0x265f5d36b7faf1775f4356bc62b49e726bc97777": 2,
   "0x069dc187b57a008ffc2f9a9c0db68e1ff0e57777": 7,
   "0x0edf98df49fa74960bcb327de4ae1af0e7827777": 4,
@@ -8024,8 +8026,24 @@
    "msg_id": 2428678,
    "ts": 1796953025,
    "attempts": 1
+  },
+  "0x99af3012737ba9b80b688d84ea9d7f8a907f7777": {
+   "address": "0x99af3012737ba9b80b688d84ea9d7f8a907f7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "柯曼尼奇",
+    "symbol": "柯曼尼奇",
+    "mcap": "24.3K USD (2.4万)",
+    "holders": "303",
+    "created": "14小时30分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2428779,
+   "ts": 1796956397,
+   "attempts": 1
   }
  },
- "last_msg_id": 2428777,
- "updated": 1796956364
+ "last_msg_id": 2428780,
+ "updated": 1796956397
 }
