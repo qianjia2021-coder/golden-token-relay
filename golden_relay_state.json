@@ -1863,7 +1863,8 @@
    2405461
   ],
   "0xf5033e7c6b8ec3823b1f5443ec874bc488c87777": [
-   2429933
+   2429933,
+   2429994
   ],
   "brxrvyupcuwij7qjummzjymkse8evdq2wd8xuigppump": [
    2403740
@@ -6234,8 +6235,8 @@
   "0x20ff0c7ef5fe4bc5d68b11816118b15d66629999": 1796198748,
   "0xaac14377f32c4892d570e4f53360b918c6457777": 1796973664,
   "0xd3f2f261c6159c222a95dfb76b0ecb0935507777": 1796057118,
-  "0x0b767a053ac9ebfb3800d6e7cc26be5446f57777": 1796937442,
   "0x6594cd4b54c4da067a27fb63f893e0329f657777": 1795696224,
+  "0x0b767a053ac9ebfb3800d6e7cc26be5446f57777": 1796937442,
   "0x7633393bb53e6f7918ade85d0211a4cf1149665d": 1796351546,
   "0x1501ee216eed4470ae89d0ae6310954c1e617777": 1796280061,
   "amnaegwhk6pcvcqsinmweoyxf9knm1ruthp7bjxmuehj": 1796512085,
@@ -7316,6 +7317,7 @@
   "0x7e1c9458b53451933897848aa64354f813a97777": 2,
   "0xd943f51558635eef6f5bdd1f5b1d013910e47777": 6,
   "ejyhkbgfniepzbh2eealj46ro79qzcshilojdlt9pump": 1,
+  "0xf5033e7c6b8ec3823b1f5443ec874bc488c87777": 2,
   "bssmtv2rydnprx5tnrfsgnpeprtmcaraan96hbutfhsw": 1,
   "0x7633393bb53e6f7918ade85d0211a4cf1149665d": 19,
   "0x59c8662b33a743f9b9d2b8655b056c3cc1107777": 2,
@@ -8330,8 +8332,24 @@
    "msg_id": 2429919,
    "ts": 1796976407,
    "attempts": 1
+  },
+  "0xf5033e7c6b8ec3823b1f5443ec874bc488c87777": {
+   "address": "0xf5033e7c6b8ec3823b1f5443ec874bc488c87777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "RIP パンチ",
+    "symbol": "Punch",
+    "mcap": "93.5K USD (9.3万)",
+    "holders": "479",
+    "created": "1天22小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2429994,
+   "ts": 1796977420,
+   "attempts": 1
   }
  },
- "last_msg_id": 2429988,
- "updated": 1796977386
+ "last_msg_id": 2429996,
+ "updated": 1796977420
 }
