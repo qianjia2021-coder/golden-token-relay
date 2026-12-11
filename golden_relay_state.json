@@ -2920,7 +2920,8 @@
    2423470
   ],
   "0x95af0bb31966c4a4654c3ef95cc7e2f22a6b4444": [
-   2430901
+   2430901,
+   2430997
   ],
   "awkjrltseoj3mjdxatspkg2z9ow4jp9l9dheqtp2pump": [
    2396718,
@@ -7788,6 +7789,7 @@
   "0x1576f3999113abc1b45ce0c4417a06f625456402": 2,
   "0x7f9740528818a44e77ce688f300f8a1e73687777": 5,
   "0x0477f04dee32aee612283f6bcdb124d1e23b7f85": 1,
+  "0x95af0bb31966c4a4654c3ef95cc7e2f22a6b4444": 2,
   "0x68fcb44dce02b3369adf58cdae1755559c7a7777": 2,
   "awkjrltseoj3mjdxatspkg2z9ow4jp9l9dheqtp2pump": 4,
   "egirrwvakqrd8gk7e4hnypcrormankino5ukty46pump": 1,
@@ -8619,8 +8621,24 @@
    "msg_id": 2430981,
    "ts": 1797000887,
    "attempts": 1
+  },
+  "0x95af0bb31966c4a4654c3ef95cc7e2f22a6b4444": {
+   "address": "0x95af0bb31966c4a4654c3ef95cc7e2f22a6b4444",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "Shippy",
+    "symbol": "Shippy",
+    "mcap": "49.8K USD (5.0万)",
+    "holders": "444",
+    "created": "19分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2430997,
+   "ts": 1797001039,
+   "attempts": 1
   }
  },
- "last_msg_id": 2430992,
- "updated": 1797001006
+ "last_msg_id": 2430999,
+ "updated": 1797001039
 }
