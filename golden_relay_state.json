@@ -4898,7 +4898,8 @@
    2417381
   ],
   "0x84d29ebf1ee69fc79031cb308f11d3fd3be4ffff": [
-   2429665
+   2429665,
+   2430864
   ],
   "0xec9c79e2dc43686a9821e507db1077d05d437777": [
    2390232
@@ -7602,6 +7603,7 @@
   "6civjjzhrfkl9efumy4mjwqcqmpmhpt9uy66tfe5pump": 1,
   "0xcbd6cd686cef777baec527241eb03f6694747777": 5,
   "bssmtv2rydnprx5tnrfsgnpeprtmcaraan96hbutfhsw": 1,
+  "0x84d29ebf1ee69fc79031cb308f11d3fd3be4ffff": 2,
   "0x07070010a5bc5f0f646d7a73be4c7ea9d8cb7777": 2,
   "0x94384b3545fb3845995257fe5e9307073a0d7777": 1,
   "0xa4ca4968126c7fa6227c682d27bff8d8bca87777": 4,
@@ -8570,8 +8572,24 @@
    "msg_id": 2430793,
    "ts": 1796997920,
    "attempts": 1
+  },
+  "0x84d29ebf1ee69fc79031cb308f11d3fd3be4ffff": {
+   "address": "0x84d29ebf1ee69fc79031cb308f11d3fd3be4ffff",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "FROGCOIN",
+    "symbol": "FROG",
+    "mcap": "21.8K USD (2.2万)",
+    "holders": "442",
+    "created": "7小时57分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2430864,
+   "ts": 1796999673,
+   "attempts": 1
   }
  },
- "last_msg_id": 2430861,
- "updated": 1796999639
+ "last_msg_id": 2430864,
+ "updated": 1796999673
 }
