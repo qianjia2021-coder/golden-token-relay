@@ -1383,7 +1383,8 @@
    2400940
   ],
   "0x6d5b68dff77c1afb09e6d9f5aae0fcf61ac57777": [
-   2428786
+   2428786,
+   2428809
   ],
   "0xbdc4ce7c4718d20498e7d549751ff336690eb6d7": [
    2395916,
@@ -6881,6 +6882,7 @@
   "0x8ff3d5f455106ed20417cd382d3e01e935b37777": 2,
   "0x7000a9315f311aa669a7ad8f17e5c565b8937777": 2,
   "0x7633393bb53e6f7918ade85d0211a4cf1149665d": 19,
+  "0x6d5b68dff77c1afb09e6d9f5aae0fcf61ac57777": 2,
   "0xbdc4ce7c4718d20498e7d549751ff336690eb6d7": 3,
   "ergzrueb8towcmrx7vm9wr8hwagtjcyit6pbrdufr5uy": 1,
   "0x90907dfc396ffe793de54d37a70bb32248697777": 2,
@@ -8050,8 +8052,24 @@
    "msg_id": 2428779,
    "ts": 1796956397,
    "attempts": 1
+  },
+  "0x6d5b68dff77c1afb09e6d9f5aae0fcf61ac57777": {
+   "address": "0x6d5b68dff77c1afb09e6d9f5aae0fcf61ac57777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "Masa",
+    "symbol": "Masa",
+    "mcap": "33.9K USD (3.4万)",
+    "holders": "160",
+    "created": "9分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2428809,
+   "ts": 1796956730,
+   "attempts": 1
   }
  },
- "last_msg_id": 2428807,
- "updated": 1796956677
+ "last_msg_id": 2428810,
+ "updated": 1796956730
 }
