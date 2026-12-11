@@ -4804,7 +4804,8 @@
    2428057
   ],
   "0x2de973b1d2ca6829e3c5da73ac3898809bf67777": [
-   2428896
+   2428896,
+   2428958
   ],
   "9vhhpyw32vc5rj1ksvmhuc5fkknyun2qqm6qxpmrpump": [
    2405693
@@ -7397,6 +7398,7 @@
   "0xcbf52893f0f1fdb8e022297273db54c19e367777": 2,
   "0xf4c156f24906f908ff0a927504f0566bb2e37777": 1,
   "0xaccaf988e4d2fdfcb43d6794ecf10b4c8ca77777": 3,
+  "0x2de973b1d2ca6829e3c5da73ac3898809bf67777": 2,
   "0xb97db3d3fa3e535d33ec2086a88d5a5b914d7777": 2,
   "6kr6ddcf6evng5sngwjonjzuq1hxai5ugzhtd83npump": 2,
   "0x43e00b33eb65d4c4cb8bbe021815721123c87777": 1,
@@ -8099,8 +8101,24 @@
    "msg_id": 2428892,
    "ts": 1796958664,
    "attempts": 1
+  },
+  "0x2de973b1d2ca6829e3c5da73ac3898809bf67777": {
+   "address": "0x2de973b1d2ca6829e3c5da73ac3898809bf67777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "十万双筷子掰不断",
+    "symbol": "筷子",
+    "mcap": "11.2K USD (1.1万)",
+    "holders": "96",
+    "created": "29分钟前"
+   },
+   "occurrence": 2,
+   "msg_id": 2428958,
+   "ts": 1796960004,
+   "attempts": 1
   }
  },
- "last_msg_id": 2428954,
- "updated": 1796959970
+ "last_msg_id": 2428959,
+ "updated": 1796960004
 }
