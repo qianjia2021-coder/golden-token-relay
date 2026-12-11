@@ -391,7 +391,8 @@
    2403892
   ],
   "0xdbe4d166286eca3f7c919fc0a4f531e24a1a7777": [
-   2430855
+   2430855,
+   2430981
   ],
   "0x7bff1ea30b04adae5130abf41d678fa967d67777": [
    2418291,
@@ -7104,6 +7105,7 @@
   "6kr6ddcf6evng5sngwjonjzuq1hxai5ugzhtd83npump": 2,
   "0x183b2433f73ea332b80bfcf92915c9d0cf737777": 1,
   "0x9b50ebcf5b9ac669a594feb7236c8a4c36667777": 4,
+  "0xdbe4d166286eca3f7c919fc0a4f531e24a1a7777": 2,
   "0x7bff1ea30b04adae5130abf41d678fa967d67777": 7,
   "0x0454f19162842d2cc29a199764cd29eaabca7777": 2,
   "0x6c4471f07cd93af4071e60acc4686137e1fb7777": 4,
@@ -8601,8 +8603,24 @@
    "msg_id": 2430864,
    "ts": 1796999673,
    "attempts": 1
+  },
+  "0xdbe4d166286eca3f7c919fc0a4f531e24a1a7777": {
+   "address": "0xdbe4d166286eca3f7c919fc0a4f531e24a1a7777",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "magicbean",
+    "symbol": "魔法豆",
+    "mcap": "15.7K USD (1.6万)",
+    "holders": "62",
+    "created": "1天1小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2430981,
+   "ts": 1797000887,
+   "attempts": 1
   }
  },
- "last_msg_id": 2430977,
- "updated": 1797000854
+ "last_msg_id": 2430983,
+ "updated": 1797000887
 }
