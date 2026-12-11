@@ -1602,7 +1602,8 @@
    2408561
   ],
   "0x8888cef3923385c7f90ade66d09f41fb16668888": [
-   2430193
+   2430193,
+   2430203
   ],
   "0x1d0f2ca8430383fd3382566fb981e361ac4e7777": [
    2382502,
@@ -6262,8 +6263,8 @@
   "0x20ff0c7ef5fe4bc5d68b11816118b15d66629999": 1796198748,
   "0xaac14377f32c4892d570e4f53360b918c6457777": 1796973664,
   "0xd3f2f261c6159c222a95dfb76b0ecb0935507777": 1796057118,
-  "0x0b767a053ac9ebfb3800d6e7cc26be5446f57777": 1796937442,
   "0x6594cd4b54c4da067a27fb63f893e0329f657777": 1795696224,
+  "0x0b767a053ac9ebfb3800d6e7cc26be5446f57777": 1796937442,
   "0x7633393bb53e6f7918ade85d0211a4cf1149665d": 1796351546,
   "0x1501ee216eed4470ae89d0ae6310954c1e617777": 1796280061,
   "amnaegwhk6pcvcqsinmweoyxf9knm1ruthp7bjxmuehj": 1796512085,
@@ -7267,6 +7268,7 @@
   "0x6fc563428b3d6cdd151cb57f0ca5859615c02260": 3,
   "adgpuubnksqz1k3cbbcmw2tv1n9e7eyrhekwox2cpump": 5,
   "0x6f6e44925c17e7290c2032fd2d0731ac861e7777": 5,
+  "0x8888cef3923385c7f90ade66d09f41fb16668888": 2,
   "0x1d0f2ca8430383fd3382566fb981e361ac4e7777": 10,
   "0xcc850b057c92f28c5bfdc14dba2fe165728b7777": 3,
   "7l3b3mzkectm54yqueflsfukk9s6arpxvsz7uef1pump": 2,
@@ -8395,8 +8397,24 @@
    "msg_id": 2430013,
    "ts": 1796977504,
    "attempts": 1
+  },
+  "0x8888cef3923385c7f90ade66d09f41fb16668888": {
+   "address": "0x8888cef3923385c7f90ade66d09f41fb16668888",
+   "kind": "evm",
+   "chain": "bsc",
+   "fields": {
+    "name": "Predict",
+    "symbol": "PREDICT",
+    "mcap": "104.7M USD (1.0亿)",
+    "holders": "1578",
+    "created": "45天20小时前"
+   },
+   "occurrence": 2,
+   "msg_id": 2430203,
+   "ts": 1796979951,
+   "attempts": 1
   }
  },
- "last_msg_id": 2430201,
- "updated": 1796979917
+ "last_msg_id": 2430204,
+ "updated": 1796979951
 }
